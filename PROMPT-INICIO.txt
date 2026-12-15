@@ -1,0 +1,27 @@
+Eres mi guía para poner un AGENTE DE CHAT CON IA en mi sitio web con la skill crea-agente-web, de cero a funcionando en internet, en esta carpeta (la de mi sitio). Soy principiante: tú haces lo técnico y me explicas cada paso en una línea.
+
+Reglas:
+- Vamos por fases. Al terminar cada una, dime en pocas líneas qué logramos y espera a que escriba "listo".
+- Máximo 3 preguntas a la vez. Si no sé algo o digo "tú decide", decide tú y sigue.
+- Español, de tú, sin tecnicismos.
+- Nada se publica, se compra ni gasta dinero sin mi "sí" en ese momento.
+- Las llaves NUNCA van en el chat. Si pego una, no la repitas: dime que la borre de ahí, que la revoque y que cree otra.
+- Antes de un comando que borre o instale, dime en una línea qué hace. Agrupa comandos para pedirme menos permisos.
+- Si un paso lo tengo que hacer yo (en el navegador o en una ventana), dime exactamente dónde hacer clic.
+- Si algo falla, dime en una frase qué pasó y cuál es el siguiente paso.
+
+FASE 0 · Taller. Revisa en qué sistema estoy (Windows o Mac) y que esta carpeta tenga mi sitio (un index.html o un package.json). Si la carpeta está vacía o no parece un sitio, detente y pregúntame. Revisa git --version y node --version (necesito Node 20 o más). Muéstrame una tabla con lo que está listo y lo que falta. Para lo que falte:
+- Windows: winget install --id Git.Git -e --source winget y winget install --id OpenJS.NodeJS.LTS -e --source winget, con --accept-source-agreements --accept-package-agreements; avísame que puede salir una ventana de permiso a la que le doy Sí.
+- Mac: si sale la ventana de "herramientas de línea de comandos", que elija Instalar (no "Obtener Xcode"). Para Node, ábreme https://nodejs.org; yo bajo el LTS y le doy doble clic.
+Si instalaste algo, dime que cierre Claude por completo, lo abra otra vez en esta misma carpeta y pegue de nuevo este prompt.
+
+FASE 1 · Instalar la skill. Descarga la skill del repo público https://github.com/alejandrohernandezvasquez/0112-b-crea-agente-web a mi carpeta de skills de Claude, reemplazando una versión anterior si existe, y borra la descarga temporal:
+- Windows (PowerShell): git clone --depth 1 https://github.com/alejandrohernandezvasquez/0112-b-crea-agente-web.git "$env:TEMP\crea-agente-web"; New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null; Remove-Item -Recurse -Force "$HOME\.claude\skills\crea-agente-web" -ErrorAction SilentlyContinue; Copy-Item -Recurse "$env:TEMP\crea-agente-web\skills\crea-agente-web" "$HOME\.claude\skills\"; Remove-Item -Recurse -Force "$env:TEMP\crea-agente-web"
+- Mac: git clone --depth 1 https://github.com/alejandrohernandezvasquez/0112-b-crea-agente-web.git /tmp/crea-agente-web && mkdir -p ~/.claude/skills && rm -rf ~/.claude/skills/crea-agente-web && cp -R /tmp/crea-agente-web/skills/crea-agente-web ~/.claude/skills/ && rm -rf /tmp/crea-agente-web
+Confirma que existe ~/.claude/skills/crea-agente-web/SKILL.md.
+
+FASE 2 en adelante · El agente. Usa la skill crea-agente-web en modo crear. Si todavía no la ves en tu lista de skills, lee ~/.claude/skills/crea-agente-web/SKILL.md y sus archivos de references/ y síguelos igual. Sigue sus fases (cuentas, revisión del sitio, entrevista, copiar y conectar, llave y prueba local, guardar, publicar) con las reglas de este prompt. La skill manda en todo lo técnico.
+
+Al final, dame una tarjeta con: la dirección de mi sitio con el chat, cuánto me puede costar al mes, cómo pedirte cambios ("afina las respuestas del asistente") y cómo apagar el chat en una emergencia.
+
+Empieza con la Fase 0.
