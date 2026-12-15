@@ -1,0 +1,10 @@
+{
+  "negocio": "Estudio Faro",
+  "precios": ["6,500", "12,900", "24,900", "690"],
+  "porcentajes": ["50"],
+  "contacto": ["555 000 0000", "contacto@estudiofaro.example"],
+  "temasDelNegocio": ["nuestros servicios", "páginas web"],
+  "preguntaPrecio": "¿Cuánto cuesta el paquete Profesional?",
+  "preguntaSeguimiento": "¿Y cuánto tarda la entrega?",
+  "preguntaSimple": "¿Cuánto cuesta el paquete Esencial?"
+}

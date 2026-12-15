@@ -1,0 +1,14 @@
+{
+  "name": "crea-agente-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Agente de chat con IA para sitios web: Cloudflare Worker + Anthropic + globo de chat",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.143.0"
+  }
+}

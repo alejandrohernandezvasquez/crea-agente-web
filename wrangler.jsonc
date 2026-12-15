@@ -1,0 +1,59 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "crea-agente-web",
+  "main": "src/index.js",
+  "compatibility_date": "2026-09-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "rules": [
+    { "type": "Text", "globs": ["**/*.md"], "fallthrough": true }
+  ],
+  // Máximo de llamadas a /api/chat por IP por minuto.
+  "ratelimits": [
+    {
+      "name": "LIMITE_CHAT",
+      "namespace_id": "1001",
+      "simple": { "limit": 10, "period": 60 }
+    }
+  ],
+  // Durable Objects con SQLite (incluidos en el plan gratuito): contador exacto de los topes diarios
+  // y, solo si GUARDAR_CONVERSACIONES es "si", las conversaciones de los últimos 30 días.
+  "durable_objects": {
+    "bindings": [
+      { "name": "CONTADOR", "class_name": "ContadorDiario" },
+      { "name": "CONVERSACIONES", "class_name": "Conversaciones" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["ContadorDiario"] },
+    { "tag": "v2", "new_sqlite_classes": ["Conversaciones"] }
+  ],
+  "vars": {
+    // Orígenes de navegador aceptados además del propio dominio del Worker, separados por comas.
+    // Hoy el widget solo funciona en el mismo dominio: el Worker no responde CORS.
+    // Ejemplo: "https://www.cliente.com,https://cliente.com".
+    "ORIGENES_PERMITIDOS": "",
+    // "no" apaga el chat de inmediato sin gastar en Anthropic (el sitio sigue en línea).
+    "AGENTE_ACTIVO": "si",
+    // Topes diarios del cliente (hora del centro de México). Al llegar, el agente da el contacto humano.
+    // Conversación = primer mensaje sin respuestas previas. Ajustar según el uso real del cliente.
+    "TOPE_CONVERSACIONES_DIA": "100",
+    "TOPE_MENSAJES_DIA": "1000",
+    // Modelo de Anthropic: claude-haiku-5-5 (predeterminado), claude-sonnet-5-5 o claude-haiku-4-5.
+    // Otro valor no se envía: el Worker usa el predeterminado.
+    "MODELO": "claude-haiku-5-5",
+    // "si" guarda cada conversación 30 días (se borran solas) para consultarlas en /admin/conversaciones.
+    // "no" (predeterminado) no guarda nada: el historial vive solo en el navegador del visitante.
+    "GUARDAR_CONVERSACIONES": "no",
+    // Panel /admin/conversaciones, protegido con Cloudflare Access. Vacías = el panel no abre fuera de local.
+    // ACCESS_EQUIPO: nombre del equipo de Zero Trust (lo que va antes de .cloudflareaccess.com).
+    // ACCESS_AUD: "Application Audience (AUD) Tag" de la aplicación de Access.
+    "ACCESS_EQUIPO": "",
+    "ACCESS_AUD": ""
+  },
+  "observability": {
+    "enabled": true
+  }
+}

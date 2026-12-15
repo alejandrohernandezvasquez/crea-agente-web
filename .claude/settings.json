@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.dev.vars)",
+      "Edit(./.dev.vars)",
+      "Write(./.dev.vars)",
+      "Bash(cat .dev.vars*)",
+      "Bash(type .dev.vars*)",
+      "Bash(more .dev.vars*)",
+      "Bash(less .dev.vars*)",
+      "Bash(head .dev.vars*)",
+      "Bash(tail .dev.vars*)",
+      "PowerShell(Get-Content .dev.vars*)",
+      "PowerShell(gc .dev.vars*)",
+      "PowerShell(cat .dev.vars*)",
+      "PowerShell(type .dev.vars*)"
+    ]
+  }
+}

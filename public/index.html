@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Agentes IA</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      background: #07080c;
+      color: #e8eaf0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100dvh;
+    }
+
+    .letrero {
+      margin: 0 16px;
+      font-size: clamp(2.6rem, 11vw, 7rem);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-align: center;
+      color: #eafcff;
+      text-shadow:
+        0 0 6px #7df9ff,
+        0 0 14px #2ee6ff,
+        0 0 28px #00c8ff,
+        0 0 52px #0090ff,
+        0 0 90px #0060ff;
+      animation: brillo 3s ease-in-out infinite;
+    }
+    @keyframes brillo {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.82; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .letrero { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <h1 class="letrero">AGENTES IA</h1>
+
+  <!-- Demo con datos ficticios (WhatsApp con 000). Estilo orbe: paleta cian del letrero. -->
+  <script src="/agente-web/widget.js" data-estilo="orbe" data-titulo="Asistente Estudio Faro"
+    data-color="#0B5FA8" data-color-fondo="#06121F" data-color-acento="#2EE6FF" data-color-acento-texto="#041018"
+    data-avatar="/agente-web/avatar.svg" data-estado="En línea · le respondo en segundos"
+    data-saludo="¡Hola! 👋 Soy el asistente de Estudio Faro. Le ayudo con paquetes, precios y el asistente con IA para su sitio.|¿Qué le gustaría saber? Elija una opción o escriba su pregunta."
+    data-sugerencias="💰 ¿Qué paquetes tienen?|🤖 ¿Qué incluye el asistente con IA?|💳 ¿Cómo es la forma de pago?|🕒 ¿Cuál es su horario?"
+    data-whatsapp="525550000000"
+    data-invitacion="¿Dudas sobre precios o el asistente con IA? Le ayudo en segundos. 👋"
+    data-turnstile="1x00000000000000000000AA" data-privacidad="/aviso-de-privacidad.html" defer></script>
+</body>
+</html>
