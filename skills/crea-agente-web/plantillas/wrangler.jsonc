@@ -1,0 +1,60 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Debe ser el nombre exacto del Worker que ya existe en Cloudflare (Workers Builds).
+  "name": "{{WORKER}}",
+  "main": "agente/worker.js",
+  "compatibility_date": "{{COMPATIBILITY_DATE}}",
+  // El mismo Worker sirve el sitio y atiende /api/chat: misma dirección, sin CORS.
+  "assets": {
+    "directory": "{{DIRECTORIO_SITIO}}",
+    "binding": "ASSETS"{{NOT_FOUND}}
+  },
+  "rules": [
+    { "type": "Text", "globs": ["**/*.md"], "fallthrough": true }
+  ],
+  // Máximo de llamadas a /api/chat por IP por minuto. namespace_id único por cliente.
+  "ratelimits": [
+    {
+      "name": "LIMITE_CHAT",
+      "namespace_id": "{{NAMESPACE_ID}}",
+      "simple": { "limit": 10, "period": 60 }
+    }
+  ],
+  // Durable Objects con SQLite (incluidos en el plan gratuito): contador exacto de los topes diarios
+  // y, solo si GUARDAR_CONVERSACIONES es "si", las conversaciones de los últimos 30 días.
+  "durable_objects": {
+    "bindings": [
+      { "name": "CONTADOR", "class_name": "ContadorDiario" },
+      { "name": "CONVERSACIONES", "class_name": "Conversaciones" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["ContadorDiario"] },
+    { "tag": "v2", "new_sqlite_classes": ["Conversaciones"] }
+  ],
+  "vars": {
+    // Orígenes de navegador aceptados además del propio dominio del Worker. Vacío mientras el
+    // widget viva en el mismo dominio que el sitio (workers.dev o el dominio propio).
+    "ORIGENES_PERMITIDOS": "",
+    // "no" apaga el chat de inmediato sin gastar en Anthropic (el sitio sigue en línea).
+    "AGENTE_ACTIVO": "si",
+    // Topes diarios del cliente (hora del centro de México). Al llegar, el agente da el contacto humano.
+    // Conversación = primer mensaje sin respuestas previas. Ajustar según el uso real del cliente.
+    "TOPE_CONVERSACIONES_DIA": "{{TOPE_CONVERSACIONES}}",
+    "TOPE_MENSAJES_DIA": "{{TOPE_MENSAJES}}",
+    // Modelo de Anthropic: claude-haiku-5-5 (predeterminado), claude-sonnet-5-5 o claude-haiku-4-5.
+    // Otro valor no se envía: el Worker usa el predeterminado.
+    "MODELO": "{{MODELO}}",
+    // "si" guarda cada conversación 30 días (se borran solas) para consultarlas en /admin/conversaciones.
+    // "no" (predeterminado) no guarda nada: el historial vive solo en el navegador del visitante.
+    "GUARDAR_CONVERSACIONES": "{{GUARDAR}}",
+    // Panel /admin/conversaciones, protegido con Cloudflare Access. Vacías = el panel no abre fuera de local.
+    // ACCESS_EQUIPO: nombre del equipo de Zero Trust (lo que va antes de .cloudflareaccess.com).
+    // ACCESS_AUD: "Application Audience (AUD) Tag" de la aplicación de Access.
+    "ACCESS_EQUIPO": "",
+    "ACCESS_AUD": ""
+  },
+  "observability": {
+    "enabled": true
+  }
+}
