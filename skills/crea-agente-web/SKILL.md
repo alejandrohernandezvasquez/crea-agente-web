@@ -5,7 +5,7 @@ description: Agrega, actualiza o afina un agente de chat con IA (globo de chat +
 
 # Agente de chat en un sitio web
 
-Se trabaja **siempre desde el proyecto del sitio** (la carpeta de esta sesión, en adelante PROYECTO; puede ser el sitio del usuario o el de un cliente suyo). El código del agente vive en el repo **base** (GitHub `alejandrohernandezvasquez/0112-b-crea-agente-web`): esta skill no lleva copia del código; lo descarga a una carpeta temporal, lo copia a PROYECTO y borra la temporal. Desde ese momento la copia es del sitio: funciona y se publica sola, sin depender de la base.
+Se trabaja **siempre desde el proyecto del sitio** (la carpeta de esta sesión, en adelante PROYECTO; puede ser el sitio del usuario o el de un cliente suyo). El código del agente vive en el repo **base** (GitHub `alejandrohernandezvasquez/crea-agente-web`): esta skill no lleva copia del código; lo descarga a una carpeta temporal, lo copia a PROYECTO y borra la temporal. Desde ese momento la copia es del sitio: funciona y se publica sola, sin depender de la base.
 
 ## Cómo se trabaja
 
@@ -33,7 +33,7 @@ Se trabaja **siempre desde el proyecto del sitio** (la carpeta de esta sesión, 
 2. Descarga limpia, con el historial pero sin el contenido de los commits viejos:
    ```bash
    rm -rf "${TMPDIR:-/tmp}/crea-agente-base"
-   git clone --quiet --filter=blob:none --branch main https://github.com/alejandrohernandezvasquez/0112-b-crea-agente-web.git "${TMPDIR:-/tmp}/crea-agente-base"
+   git clone --quiet --filter=blob:none --branch main https://github.com/alejandrohernandezvasquez/crea-agente-web.git "${TMPDIR:-/tmp}/crea-agente-base"
    ```
    Si falla, revisa la conexión y que `git --version` responda (si falta Git: Windows `winget install --id Git.Git -e --source winget`; Mac, acepta instalar las herramientas de línea de comandos cuando el sistema lo ofrezca).
 3. `BASE_COMMIT` = `git -C "<BASE>" rev-parse --short HEAD`. El porqué de cada decisión está en `<BASE>/docs/arquitectura.md`.

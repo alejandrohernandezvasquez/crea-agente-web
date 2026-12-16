@@ -26,13 +26,13 @@ Pega el comando de tu sistema en una terminal (o pídele a Claude que lo corra):
 **Windows (PowerShell)**
 
 ```powershell
-git clone --depth 1 https://github.com/alejandrohernandezvasquez/0112-b-crea-agente-web.git "$env:TEMP\crea-agente-web"; New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null; Remove-Item -Recurse -Force "$HOME\.claude\skills\crea-agente-web" -ErrorAction SilentlyContinue; Copy-Item -Recurse "$env:TEMP\crea-agente-web\skills\crea-agente-web" "$HOME\.claude\skills\"; Remove-Item -Recurse -Force "$env:TEMP\crea-agente-web"
+git clone --depth 1 https://github.com/alejandrohernandezvasquez/crea-agente-web.git "$env:TEMP\crea-agente-web"; New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null; Remove-Item -Recurse -Force "$HOME\.claude\skills\crea-agente-web" -ErrorAction SilentlyContinue; Copy-Item -Recurse "$env:TEMP\crea-agente-web\skills\crea-agente-web" "$HOME\.claude\skills\"; Remove-Item -Recurse -Force "$env:TEMP\crea-agente-web"
 ```
 
 **Mac (Terminal)**
 
 ```bash
-git clone --depth 1 https://github.com/alejandrohernandezvasquez/0112-b-crea-agente-web.git /tmp/crea-agente-web && mkdir -p ~/.claude/skills && rm -rf ~/.claude/skills/crea-agente-web && cp -R /tmp/crea-agente-web/skills/crea-agente-web ~/.claude/skills/ && rm -rf /tmp/crea-agente-web
+git clone --depth 1 https://github.com/alejandrohernandezvasquez/crea-agente-web.git /tmp/crea-agente-web && mkdir -p ~/.claude/skills && rm -rf ~/.claude/skills/crea-agente-web && cp -R /tmp/crea-agente-web/skills/crea-agente-web ~/.claude/skills/ && rm -rf /tmp/crea-agente-web
 ```
 
 Después, en Claude, dentro de la carpeta de tu sitio, escribe: **"ponle un agente de chat a mi sitio"**.
