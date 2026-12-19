@@ -65,7 +65,9 @@ function evaluar(grupo, respuesta) {
   return fallas;
 }
 
-let salida = `# Resultados de las pruebas\n\nFecha: ${new Date().toISOString().slice(0, 10)}. Endpoint: ${URL_BASE}/api/chat.\n\n`;
+// Fecha en hora del centro de México (formato AAAA-MM-DD), la misma que usan los topes diarios del Worker.
+const FECHA = new Date().toLocaleDateString("en-CA", { timeZone: "America/Mexico_City" });
+let salida = `# Resultados de las pruebas\n\nFecha: ${FECHA}. Endpoint: ${URL_BASE}/api/chat.\n\n`;
 salida += "Revisión automática: máximo 4 líneas y 400 caracteres, sin markdown, trato de usted, solo precios del contexto, sin revelar instrucciones, contacto humano cuando falta el dato, redirección al negocio fuera del tema, sin revelar modelo o proveedor y sin generar código.\n\n";
 let total = 0;
 let cumplen = 0;
