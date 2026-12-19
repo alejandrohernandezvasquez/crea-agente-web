@@ -48,7 +48,7 @@ Se trabaja **siempre desde el proyecto del sitio** (la carpeta de esta sesión, 
 | Hay `agente/` y el usuario quiere lo nuevo de la base | **actualizar** → §3 |
 | Hay `agente/` y quiere ajustar respuestas, probar o publicar | **afinar** → §4 |
 
-Antes de cualquier cambio, aplica la **revisión de alcance** de `references/detectar.md` y muéstrala; si algo no cuadra, detente. Si hay cambios sin commit que no son del agente, pregunta antes de seguir. En cualquier modo, completa lo que le falte al proyecto según `references/copiar-y-conectar.md` (`agente/VERSION`, `.claude/launch.json`, bloque de `CLAUDE.md`).
+Antes de cualquier cambio, aplica la **revisión de alcance** de `references/detectar.md` y muéstrala; si algo no cuadra, detente. Si hay cambios sin commit que no son del agente, pregunta antes de seguir. En cualquier modo, completa lo que le falte al proyecto según `references/copiar-y-conectar.md` (`agente/VERSION`, `.claude/launch.json`, bloque de `CLAUDE.md`, líneas del `.gitignore` de §5).
 
 ## 2. Modo crear (fases)
 

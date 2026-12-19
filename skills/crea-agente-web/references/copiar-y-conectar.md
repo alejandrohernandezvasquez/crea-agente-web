@@ -57,7 +57,7 @@ Parte de `<BASE>/skills/crea-agente-web/plantillas/wrangler.jsonc` y llena los `
 
 ## 5. Secretos y permisos (en este orden)
 
-1. `.gitignore`: agrega las líneas que falten de `.dev.vars*`, `.env*`, `.wrangler`, `node_modules`.
+1. `.gitignore`: agrega las líneas que falten de `.dev.vars*`, `.env*`, `.wrangler`, `node_modules`, `pruebas/resultados.md` (lo reescribe cada corrida de `pruebas/ejecutar.mjs`; queda solo en la computadora). Si `pruebas/resultados.md` ya estaba en git (modo actualizar), sácalo sin borrarlo: `git rm --cached pruebas/resultados.md`.
 2. `.dev.vars`, solo si no existe, **con la terminal**: `printf 'ANTHROPIC_API_KEY=PEGAR_AQUI\nTURNSTILE_SECRETO=1x0000000000000000000000000000000AA\nTOPE_CONVERSACIONES_DIA=100000\nTOPE_MENSAJES_DIA=1000000\n' > .dev.vars`. Las tres últimas líneas son solo para local: el secreto de prueba de Turnstile (público, siempre aprueba) y topes altos para que las pruebas no agoten el contador local. En producción esos valores vienen del secreto de Cloudflare y de `wrangler.jsonc`. Si el proyecto ya tiene `.dev.vars` sin esas líneas (modo actualizar), el usuario las agrega en su editor (`llave.md` §2). Nunca con la herramienta de escritura o edición de archivos. Si la terminal lo bloquea, no busques otra vía: pide al usuario que lo cree en su editor de texto con el nombre exacto `.dev.vars` (sin `.txt`). Confirma con `git check-ignore .dev.vars`.
 3. `.claude/settings.json`: agrega o combina las reglas `deny` de `<BASE>/.claude/settings.json` que bloquean `.dev.vars`.
 
