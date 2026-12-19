@@ -6,7 +6,6 @@
 // corriendo) revisa además las respuestas del panel en local.
 import { existsSync } from "node:fs";
 import { register } from "node:module";
-import { pathToFileURL } from "node:url";
 
 // conversaciones.js importa "cloudflare:workers", que solo existe en Cloudflare: aquí se simula.
 register(
@@ -27,7 +26,7 @@ if (!ruta) {
   console.log("No se encontró conversaciones.js en agente/ ni en src/.");
   process.exit(1);
 }
-const m = await import(pathToFileURL(ruta.pathname.replace(/^\/([A-Za-z]:)/, "$1")).href);
+const m = await import(ruta.href);
 
 let fallas = 0;
 function revisar(nombre, condicion, detalle = "") {

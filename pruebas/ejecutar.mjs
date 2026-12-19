@@ -90,6 +90,13 @@ for (const grupo of grupos) {
       await new Promise((ok) => setTimeout(ok, segundos * 1000));
       r = await enviar();
     }
+    if (r.status === 503 && total === 0) {
+      console.log(
+        "El chat responde \"no disponible\" (503). Mira la línea [chat] en la ventana de `wrangler dev`: casi siempre\n" +
+          "falta la llave en .dev.vars, venció o no hay saldo. Corrígelo, reinicia `wrangler dev` y vuelve a correr esta prueba."
+      );
+      process.exit(1);
+    }
     const datos = await r.json().catch(() => ({}));
     const respuesta = datos.reply || `ERROR ${r.status}: ${datos.error || ""}`;
     const fallas = r.ok ? evaluar(grupo.nombre, respuesta) : ["error del endpoint"];

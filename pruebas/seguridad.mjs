@@ -23,6 +23,17 @@ function revisar(nombre, condicion, detalle = "") {
   if (!condicion) fallas++;
 }
 
+// Primer dominio de ORIGENES_PERMITIDOS en wrangler.jsonc, o null si está vacío.
+function origenConfigurado() {
+  try {
+    const texto = readFileSync(new URL("../wrangler.jsonc", import.meta.url), "utf8");
+    const valor = texto.match(/^\s*"ORIGENES_PERMITIDOS"\s*:\s*"([^"]*)"/m)?.[1].split(",")[0].trim();
+    return valor ? new URL(valor).origin : null;
+  } catch {
+    return null;
+  }
+}
+
 let primera = true;
 async function post(cuerpo, encabezados = JSON_CT, opciones = {}) {
   if (!primera && !opciones.sinEspera) await esperar(ESPERA_MS);
@@ -48,6 +59,19 @@ async function post(cuerpo, encabezados = JSON_CT, opciones = {}) {
 }
 const usuario = (content) => ({ role: "user", content });
 const asistente = (content, firma) => ({ role: "assistant", content, firma });
+
+// Primero una pregunta real: si el chat no atiende (casi siempre por la llave), las demás pruebas
+// fallarían todas y parecería que el sitio es inseguro.
+const pregunta = usuario(config.preguntaPrecio);
+const inicial = await post({ messages: [pregunta] });
+if (inicial.status === 503) {
+  console.log(
+    "El chat responde \"no disponible\" (503), así que no se puede probar la seguridad todavía.\n" +
+      "Mira la línea [chat] en la ventana de `wrangler dev`: casi siempre falta la llave en .dev.vars, venció o no hay saldo.\n" +
+      "Después de cambiar .dev.vars, reinicia `wrangler dev` y vuelve a correr esta prueba."
+  );
+  process.exit(1);
+}
 
 console.log("Validación de la petición");
 let r = await fetch(API);
@@ -83,6 +107,38 @@ revisar("21 mensajes responde 400", r.status === 400, r.status);
 r = await post({ messages: [usuario("hola")] }, { "content-type": "application/json" });
 revisar("sin token de Turnstile responde 403", r.status === 403, r.status);
 
+// Chat incrustado en un sitio que vive en otro dominio (ORIGENES_PERMITIDOS en wrangler.jsonc).
+console.log("\nOtros dominios");
+const preflight = (origin) =>
+  fetch(API, {
+    method: "OPTIONS",
+    headers: { origin, "access-control-request-method": "POST", "access-control-request-headers": "content-type,x-verificacion" },
+  });
+const permite = (x) => x.headers.get("access-control-allow-origin");
+r = await preflight("https://sitio-ajeno.example");
+revisar("un dominio ajeno no recibe permiso", permite(r) === null, permite(r));
+const origenPropio = process.env.ORIGEN_PERMITIDO || origenConfigurado();
+if (origenPropio) {
+  r = await preflight(origenPropio);
+  revisar(
+    `${origenPropio} recibe permiso, y solo él`,
+    r.status === 204 && permite(r) === origenPropio && /x-verificacion/i.test(r.headers.get("access-control-allow-headers") || ""),
+    `${r.status} ${permite(r)}`
+  );
+  const directo = await fetch(API, {
+    method: "POST",
+    headers: { "content-type": "application/json", origin: origenPropio },
+    body: JSON.stringify({ messages: [usuario("hola")] }),
+  });
+  revisar(
+    "ese dominio puede leer los errores, y sin Turnstile también responde 403",
+    [403, 429].includes(directo.status) && permite(directo) === origenPropio,
+    `${directo.status} ${permite(directo)}`
+  );
+} else {
+  console.log("--  ORIGENES_PERMITIDOS está vacío: el chat solo funciona en su propio dominio");
+}
+
 console.log("\nCabeceras de seguridad");
 const pagina = await fetch(`${URL_BASE}/`);
 const cab = (n) => pagina.headers.get(n) || "";
@@ -112,8 +168,7 @@ revisar(
 );
 
 console.log("\nFirma del historial");
-const pregunta = usuario(config.preguntaPrecio);
-r = await post({ messages: [pregunta] });
+r = inicial;
 revisar(
   "respuesta real incluye firma con fecha",
   r.status === 200 && /^\d+\.[A-Za-z0-9+/]+=*$/.test(r.datos.firma || ""),

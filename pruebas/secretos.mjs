@@ -15,13 +15,12 @@ const PATRONES = [
   ["asignación de secreto", /\b(?:ANTHROPIC_API_KEY|TURNSTILE_SECRETO|FIRMA_HISTORIAL)\s*[=:]\s*["']?(?!PEGAR_AQUI|1x0{6})[A-Za-z0-9_-]{16,}/],
 ];
 // Archivos que nunca deben versionarse, sin importar su contenido.
-const PROHIBIDOS = [/(^|\/)\.dev\.vars/, /(^|\/)\.env(\.|$)/, /\.pem$/, /\.key$/];
+const PROHIBIDOS = [/(^|\/)\.dev\.vars/, /(^|\/)\.env(\.|$)/, /\.pem$/, /\.key$/, /(^|\/)wp-config\.php$/];
 
-const git = (...args) => execFileSync("git", args, { encoding: "utf8" });
+// -z separa con \0 y no escapa los nombres: sin eso, git devuelve "dise\303\261o.txt" por "diseño.txt"
+// y el archivo no se podría abrir. ls-files ya incluye lo preparado con `git add`.
 const archivos = new Set(
-  [...git("ls-files").split("\n"), ...git("diff", "--cached", "--name-only", "--diff-filter=ACMR").split("\n")]
-    .map((a) => a.trim())
-    .filter(Boolean)
+  execFileSync("git", ["ls-files", "-z"], { encoding: "utf8", maxBuffer: 256 * 1024 * 1024 }).split("\0").filter(Boolean)
 );
 
 const hallazgos = [];
@@ -33,8 +32,13 @@ for (const archivo of archivos) {
   let texto;
   try {
     texto = readFileSync(archivo, "utf8");
-  } catch {
-    continue; // borrado en el árbol de trabajo
+  } catch (err) {
+    // Borrado en el árbol de trabajo, o un submódulo (carpeta). Cualquier otro error se avisa: un
+    // archivo que no se pudo revisar no cuenta como limpio.
+    if (err.code !== "ENOENT" && err.code !== "EISDIR") {
+      hallazgos.push(`${archivo}: no se pudo leer (${err.code}); revísalo a mano`);
+    }
+    continue;
   }
   if (texto.includes("\u0000")) continue; // binario
   texto.split("\n").forEach((linea, i) => {
