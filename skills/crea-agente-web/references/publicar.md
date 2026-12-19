@@ -44,4 +44,9 @@ Pide al usuario la dirección, que aparece en la página del Worker (`NOMBRE.SUB
 - Sin token, el chat rechaza: `curl -s -o /dev/null -w "%{http_code}" -X POST https://DIRECCION/api/chat -H "content-type: application/json" -d '{"messages":[{"role":"user","content":"hola"}]}'` da 403 (si da 503, falta `TURNSTILE_SECRETO` o es el de prueba).
 - Una pregunta real desde el navegador (abre el globo y escribe): responde con datos del negocio. Ya no se prueba con `curl` porque cada mensaje necesita un token de Turnstile.
 
+Si la pregunta real responde "no disponible", pide al usuario las líneas que empiezan con `[chat]` en dash.cloudflare.com → Workers y Pages → el Worker → Observabilidad (o Registros). No traen ninguna llave, así que las puede copiar al chat:
+- `ANTHROPIC_API_KEY no está configurada` o `Falta el secreto TURNSTILE_SECRETO`: falta ese secreto o su nombre está mal escrito (`cuentas.md` §6).
+- `Anthropic respondió 401`: la llave está mal copiada, venció o se revocó. Crea otra (`llave.md` §3).
+- `Anthropic respondió 400` o `403`: casi siempre falta saldo o se alcanzó el límite de gasto del espacio de trabajo.
+
 Deja la dirección para que el usuario pruebe el demo en su celular.

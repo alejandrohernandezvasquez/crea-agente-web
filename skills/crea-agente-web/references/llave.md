@@ -6,6 +6,8 @@ Cada sitio tiene su propio espacio de trabajo, su límite de gasto y su llave (`
 
 En la consola de Claude (https://platform.claude.com), dentro del espacio de trabajo del sitio: **API keys → Create key**, y copiarla. Se ve una sola vez. **No la pegues en el chat.**
 
+Si al crearla la consola deja elegir cuándo vence, dile que escoja sin vencimiento o una fecha lejana y que la anote. Una llave vencida deja el chat en "no disponible" de un día para otro, aunque todo lo demás esté bien. Para un demo corto, una fecha cercana está bien si el usuario sabe que el chat se apagará ese día.
+
 ## 2. Pegarla en `.dev.vars` (lo hace el usuario)
 
 El archivo ya existe con `PEGAR_AQUI` (`copiar-y-conectar.md` §5). Ábrelo tú en su editor de texto, sin esperar:
@@ -21,9 +23,11 @@ Si no abre, que lo abra con cualquier editor de texto simple (no Word). Dile:
 
 Lo mismo sirve cuando hay que agregarle líneas a un `.dev.vars` que ya existe (modo actualizar): le das las líneas exactas en el chat (nunca la llave) y él las pega en su editor.
 
-La llave no se comprueba leyendo el archivo. Se comprueba cuando el Worker responde en las pruebas: si todo responde 503, lo más probable es que no quedó bien guardada o que la cuenta no tiene saldo.
+La llave no se comprueba leyendo el archivo. Se comprueba cuando el Worker responde en las pruebas: si todo responde 503, lo más probable es que no quedó bien guardada, que la cuenta no tiene saldo o que la llave venció o se revocó. En la consola de `wrangler dev`, la línea `[chat] Anthropic respondió 401` indica llave inválida, vencida o revocada.
 
 ## 3. Cambiar la llave
+
+Si la llave venció o se revocó: el usuario crea una nueva en el mismo espacio de trabajo y la pone en `.dev.vars` (§2) y en el secreto `ANTHROPIC_API_KEY` del Worker (`cuentas.md` §6). Recuérdale que son dos lugares: si solo cambia uno, el otro sigue con la llave vencida.
 
 Si la llave se expuso (se pegó en un chat o quedó en un archivo versionado):
 1. Genera una nueva en el mismo espacio de trabajo.

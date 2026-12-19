@@ -155,8 +155,9 @@ El costo real depende del largo de tu `negocio.md` y de las conversaciones. Revi
 
 | Lo que pasa | Qué hacer |
 |---|---|
-| El chat dice "no disponible" en local | La llave no quedó bien guardada en `.dev.vars` o tu cuenta no tiene saldo. Pídele a Claude que te guíe de nuevo con la llave |
-| El chat dice "no disponible" ya publicado | Faltan los secretos `ANTHROPIC_API_KEY` o `TURNSTILE_SECRETO` en el Worker, o se acabó el saldo |
+| El chat dice "no disponible" en local | La llave no quedó bien guardada en `.dev.vars`, venció o tu cuenta no tiene saldo. Pídele a Claude que te guíe de nuevo con la llave |
+| El chat dice "no disponible" ya publicado | Faltan los secretos `ANTHROPIC_API_KEY` o `TURNSTILE_SECRETO` en el Worker, la llave venció o se revocó, o se acabó el saldo. Las líneas `[chat]` del registro del Worker en Cloudflare dicen cuál es, y Claude te guía con ellas |
+| Cambiaste la llave porque venció | Ponla en los dos lugares: `.dev.vars` (en tu computadora) y el secreto `ANTHROPIC_API_KEY` del Worker en Cloudflare |
 | El build de Cloudflare falla | El nombre del proyecto en Cloudflare debe ser igual al `name` de `wrangler.jsonc`, y el comando de implementación, `npx wrangler deploy` |
 | El agente contesta algo que no debe | Dile a Claude "afina las respuestas del asistente": corrige `contexto/negocio.md` y vuelve a probar |
 | Gasto raro o abuso | Pon `AGENTE_ACTIVO` en `"no"` en `wrangler.jsonc` y publica: el chat se apaga y el sitio sigue |
