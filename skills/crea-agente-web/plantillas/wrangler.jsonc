@@ -4,7 +4,7 @@
   "name": "{{WORKER}}",
   "main": "agente/worker.js",
   "compatibility_date": "{{COMPATIBILITY_DATE}}",
-  // El mismo Worker sirve el sitio y atiende /api/chat: misma dirección, sin CORS.
+  // El mismo Worker sirve estos archivos y atiende /api/chat.
   "assets": {
     "directory": "{{DIRECTORIO_SITIO}}",
     "binding": "ASSETS"{{NOT_FOUND}}
@@ -33,9 +33,9 @@
     { "tag": "v2", "new_sqlite_classes": ["Conversaciones"] }
   ],
   "vars": {
-    // Orígenes de navegador aceptados además del propio dominio del Worker. Vacío mientras el
-    // widget viva en el mismo dominio que el sitio (workers.dev o el dominio propio).
-    "ORIGENES_PERMITIDOS": "",
+    // Sitios de otro dominio donde va pegado el chat, separados por comas y con https://, con y sin www:
+    // "https://www.cliente.com,https://cliente.com". Vacío si el sitio lo sirve este mismo Worker.
+    "ORIGENES_PERMITIDOS": "{{ORIGENES}}",
     // "no" apaga el chat de inmediato sin gastar en Anthropic (el sitio sigue en línea).
     "AGENTE_ACTIVO": "si",
     // Topes diarios del cliente (hora del centro de México). Al llegar, el agente da el contacto humano.

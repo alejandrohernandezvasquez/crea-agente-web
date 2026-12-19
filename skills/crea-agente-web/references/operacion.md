@@ -9,7 +9,7 @@ Muéstrala como tabla y pide al usuario que confirme cada punto. Lo que no esté
 | # | Punto | Dónde |
 |---|---|---|
 | 1 | Verificación en dos pasos (2FA) activa | GitHub, Cloudflare, consola de Claude y el registrador del dominio |
-| 2 | Espacio de trabajo propio del cliente con límite de gasto mensual | Consola de Claude → Workspaces → Limits |
+| 2 | Espacio de trabajo propio del cliente con límite de gasto mensual | https://platform.claude.com/spending/spend-limits → Workspace limits |
 | 3 | Llave de Anthropic solo de ese espacio de trabajo y solo como secreto del Worker | Cloudflare → Worker → Variables y secretos |
 | 4 | `TURNSTILE_SECRETO` real (no el de prueba) y `data-turnstile` con la clave real | `cuentas.md` §4 y §6 |
 | 5 | `data-privacidad` apunta a un aviso que existe | `privacidad.md` |
@@ -17,7 +17,7 @@ Muéstrala como tabla y pide al usuario que confirme cada punto. Lo que no esté
 | 7 | Escaneo de secretos limpio | `node pruebas/secretos.mjs` |
 | 8 | Alertas de Dependabot activadas en el repositorio | GitHub → Settings → Code security |
 | 9 | Si guarda conversaciones: aviso de privacidad lo dice, `data-conserva="30"` y panel con Access (o pendiente hasta el dominio) | `privacidad.md`, `panel.md` |
-| 10 | Sin push forzado a `main` | GitHub → Settings → Rules → Rulesets → rama `main` → "Block force pushes" |
+| 10 | Sin push forzado a `main` (opcional: en repos privados puede pedir un plan de pago de GitHub) | GitHub → Settings → Rules → Rulesets → rama `main` → "Block force pushes" |
 
 Si el repositorio es público, recomienda también activar **Secret scanning** y **Push protection** en GitHub → Settings → Code security.
 

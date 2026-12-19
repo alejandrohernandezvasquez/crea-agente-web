@@ -35,7 +35,7 @@ El filtro de salida reemplaza una respuesta por el contacto oficial si trae un t
 
 ## Pruebas automáticas
 
-Tardan unos 3 minutos cada una, por el límite de 10 llamadas por minuto:
+Las dos primeras tardan unos 3 minutos cada una y van una después de la otra, no al mismo tiempo, por el límite de 10 llamadas por minuto:
 
 ```bash
 node pruebas/seguridad.mjs http://localhost:PUERTO
@@ -45,7 +45,9 @@ node pruebas/conversaciones.mjs http://localhost:PUERTO
 
 `conversaciones.mjs` tarda segundos y no gasta en Anthropic: revisa el panel y la protección de Cloudflare Access. Si el sitio guarda conversaciones, abre además `http://localhost:PUERTO/admin/conversaciones` después de las pruebas: deben aparecer las preguntas de `ejecutar.mjs`, sin números de tarjeta ni CURP.
 
-- Si todo responde 503, lo más probable es que la llave no quedó bien guardada: pide revisar `llave.md`, sin pedir la llave.
+En la ruta C, `seguridad.mjs` lee `ORIGENES_PERMITIDOS` de `wrangler.jsonc` y comprueba que solo ese dominio tenga permiso.
+
+- Si el chat responde 503, `seguridad.mjs` y `ejecutar.mjs` se detienen en la primera pregunta y lo dicen. No es una falla de seguridad: mira la línea `[chat]` en la consola de `wrangler dev` y sigue la lista de `publicar.md` §4, sin pedir la llave.
 - Si `seguridad.mjs` falla, no edites la prueba para que pase. Si el fallo viene de un archivo de la base sin cambios, repórtalo y propón arreglarlo allá; si viene de una copia propia (`agente/PROPIOS`), corrígela aquí.
 - Revisa a mano cada respuesta de `pruebas/resultados.md`: datos inventados o no pedidos, tuteo, tono, temas prohibidos. El script no detecta todo.
 - Si algo falla, corrige solo `contexto/negocio.md` y vuelve a correr `ejecutar.mjs`. Máximo 3 rondas; si sigue fallando, explica qué falla y qué propones.

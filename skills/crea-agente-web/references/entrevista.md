@@ -20,7 +20,7 @@ Antes de preguntar, lee el contenido del sitio (páginas y textos) y extrae lo q
    - **Sugerencias**: 3 o 4 preguntas completas con un emoji al inicio ("💰 ¿Cuáles son sus precios?", no "Precios"), una por tema que `negocio.md` sí contesta. Cada una se agrega como pregunta de prueba en `pruebas/preguntas.md`.
    - **Estado**: "En línea · le respondo en segundos", salvo que el usuario prefiera otro.
    - **Invitación**: una frase que nombre la duda más común del giro y termine en "Le ayudo en segundos. 👋".
-   - **WhatsApp**: el mismo del contacto humano, solo dígitos con lada de país (`52…`). En demos, un número con 000.
+   - **WhatsApp**: el mismo del contacto humano, solo dígitos con lada de país (en México, `52` y los 10 dígitos, sin el 1 intermedio). En demos, un número con 000.
    - **Avatar**: el logo o símbolo del cliente, legible sobre fondo oscuro (SVG o PNG con fondo transparente). Si no hay, dibuja uno propio sencillo con los colores del acento, o deja la esfera del widget. Nunca imágenes de bancos de imágenes.
 12. **¿Guardar las conversaciones?** Explícalo en dos líneas y deja elegir:
    - **No guardar** (predeterminado): el historial vive solo en el navegador del visitante; nadie puede revisarlo después.

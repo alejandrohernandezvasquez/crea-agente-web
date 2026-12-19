@@ -4,9 +4,16 @@ Cada sitio tiene su propio espacio de trabajo, su límite de gasto y su llave (`
 
 ## 1. Crear la llave (lo hace el usuario)
 
-En la consola de Claude (https://platform.claude.com), dentro del espacio de trabajo del sitio: **API keys → Create key**, y copiarla. Se ve una sola vez. **No la pegues en el chat.**
+En https://platform.claude.com/keys/api-keys → **Create key**. Si primero ofrece otras formas de conectarse, **Somewhere else**. Después:
 
-Si al crearla la consola deja elegir cuándo vence, dile que escoja sin vencimiento o una fecha lejana y que la anote. Una llave vencida deja el chat en "no disponible" de un día para otro, aunque todo lo demás esté bien. Para un demo corto, una fecha cercana está bien si el usuario sabe que el chat se apagará ese día.
+| Campo | Qué elegir | Por qué |
+|---|---|---|
+| Nombre (*Name*) | El del sitio | Para reconocerla |
+| Vence (*Expires*) | **Never** (nunca) | No se puede cambiar después. Una llave vencida deja el chat en "no disponible" de un día para otro. Si no aparece *Never*, la fecha más lejana, y que la anote |
+| Cuenta ligada (*Linked account*) | Su nombre, marcado **(you)** | La llave funciona mientras esa persona siga en la cuenta |
+| Alcance (*Scope*) | **El espacio de trabajo del sitio**, nunca **Organization** | Con *Organization* el chat responde "no disponible" aunque haya saldo |
+
+Se copia en ese momento, porque se ve una sola vez. **No la pegues en el chat.** Si algún campo no aparece o se llama distinto, que mande una captura **antes** de crear la llave, no después.
 
 ## 2. Pegarla en `.dev.vars` (lo hace el usuario)
 

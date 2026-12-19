@@ -2,7 +2,9 @@
 
 Todos los comandos se ejecutan desde PROYECTO. `<BASE>` es la copia temporal de la base descargada de GitHub (§0 de SKILL.md).
 
-## 1. Sitio estático: mover a `public/`
+## 1. Sitio estático: mover a `public/` (solo ruta A)
+
+En las rutas B y C los archivos ya están en `public/`: pasa al §2. Nunca muevas aquí `.php`, `.htaccess`, bases de datos, respaldos ni archivos de configuración: todo lo que esté en `public/` se puede descargar.
 
 ```bash
 mkdir -p public && git mv <archivos y carpetas del sitio> public/
@@ -43,6 +45,7 @@ Parte de `<BASE>/skills/crea-agente-web/plantillas/wrangler.jsonc` y llena los `
 - `{{NOT_FOUND}}`: `,\n    "not_found_handling": "404-page"` si el sitio tiene `404.html`; si no, vacío.
 - `{{MODELO}}`: el elegido en la entrevista; si no se habló, `claude-haiku-5-5`.
 - `{{TOPE_CONVERSACIONES}}`: el de la entrevista; si no se habló, `100`. `{{TOPE_MENSAJES}}`: diez veces el anterior.
+- `{{ORIGENES}}`: vacío en las rutas A y B. En la ruta C, los dominios del sitio (`sitio-externo.md` §3).
 - `{{GUARDAR}}`: `si` si en la entrevista eligió guardar conversaciones 30 días; si no, `no`. `ACCESS_EQUIPO` y `ACCESS_AUD` quedan vacíos hasta el paso del panel (`panel.md`).
 - `{{NAMESPACE_ID}}`: entero nuevo, distinto de otros clientes (últimos 9 dígitos del tiempo actual en milisegundos: `node -e "console.log(String(Date.now()).slice(-9))"`).
 
@@ -53,7 +56,7 @@ Parte de `<BASE>/skills/crea-agente-web/plantillas/wrangler.jsonc` y llena los `
   - el script `dev: "wrangler dev"`;
   - `devDependencies.wrangler` con la versión exacta de `<BASE>/package.json`. Léela con `grep`: `node` no entiende las rutas `/c/...` de Git Bash.
 - **Si existe**, agrega solo `wrangler` a `devDependencies` si falta. No cambies su `build`.
-- Después ejecuta `npm install`.
+- Después ejecuta `npm install`. Si muestra "vulnerabilities", no corras `npm audit fix --force` (`taller.md`, final).
 
 ## 5. Secretos y permisos (en este orden)
 
@@ -83,7 +86,7 @@ Usa `plantillas/negocio.md`, y `<BASE>/contexto/negocio.md` como ejemplo de resu
 
 ## 8. Widget en el sitio
 
-Antes de `</body>` de cada página HTML (estático) o del layout principal (con build). Los clientes nuevos usan el **estilo orbe** (más abajo), con la paleta y la presentación de `detectar.md` y `entrevista.md` §11. El estilo clásico, la etiqueta que sigue, solo si el usuario lo pide. Los atributos de esta primera parte valen para los dos estilos.
+Antes de `</body>` de cada página HTML (estático) o del layout principal (con build; en Astro, con `is:inline` en la etiqueta para que no la procese). En la ruta C, en la página de prueba de PROYECTO; la etiqueta que se pega en el sitio real lleva la dirección completa en `src` (`sitio-externo.md` §4). Los clientes nuevos usan el **estilo orbe** (más abajo), con la paleta y la presentación de `detectar.md` y `entrevista.md` §11. El estilo clásico, la etiqueta que sigue, solo si el usuario lo pide. Los atributos de esta primera parte valen para los dos estilos.
 
 ```html
 <script src="/agente-web/widget.js" data-titulo="NOMBRE DEL NEGOCIO" data-color="#COLOR" data-color-texto="#TEXTO" data-tema="claro" data-turnstile="CLAVE_DE_SITIO" data-privacidad="/aviso-de-privacidad" defer></script>
@@ -109,7 +112,7 @@ Globo-esfera luminoso con anillos que giran, panel oscuro en degradado, avatar, 
   data-color="#OSCURO" data-color-fondo="#MUY_OSCURO" data-color-acento="#ACENTO_CLARO" data-color-acento-texto="#TEXTO_SOBRE_ACENTO"
   data-avatar="/agente-web/avatar.svg" data-estado="En línea · le respondo en segundos"
   data-saludo="¡Hola! 👋 Soy el asistente de NEGOCIO.|¿Qué le gustaría saber? Elija una opción o escriba su pregunta."
-  data-sugerencias="💰 Precios|🕒 Horario|📍 Ubicación" data-whatsapp="521XXXXXXXXXX"
+  data-sugerencias="💰 Precios|🕒 Horario|📍 Ubicación" data-whatsapp="52XXXXXXXXXX"
   data-invitacion="¿Dudas sobre precios? Le ayudo en segundos. 👋" data-fuente="FUENTE_DEL_SITIO"
   data-turnstile="CLAVE_DE_SITIO" data-privacidad="/aviso-de-privacidad" defer></script>
 ```
@@ -123,7 +126,7 @@ Globo-esfera luminoso con anillos que giran, panel oscuro en degradado, avatar, 
 | `data-avatar` | Imagen del círculo del encabezado (ruta `/…` o `https://`); se ajusta sin recortarse ni deformarse | Esfera igual a la del globo |
 | `data-estado` | Línea bajo el título con punto verde (hasta 80 caracteres) | Sin línea |
 | `data-sugerencias` | Píldoras tras el saludo, separadas por `\|` (hasta 6, de 60 caracteres). Al tocarla se envía su texto como mensaje del visitante, con Turnstile. Desaparecen tras el primer mensaje y vuelven con "Nueva conversación" | Sin píldoras |
-| `data-whatsapp` | Número con lada de país, solo dígitos (10 a 15): píldora verde que abre `wa.me` en otra pestaña | Sin píldora |
+| `data-whatsapp` | Número con lada de país, solo dígitos (10 a 15; en México, `52` y los 10 dígitos): píldora verde que abre `wa.me` en otra pestaña. Pide al usuario que la toque una vez y confirme que abre su chat | Sin píldora |
 | `data-whatsapp-texto` | Texto de esa píldora | `💬 Hablar por WhatsApp` |
 | `data-invitacion` | Globito blanco junto al globo; sale una vez por sesión del navegador, solo si el chat no se ha abierto; se puede cerrar y al tocarlo abre el chat | Sin globito |
 | `data-invitacion-segundos` | Espera antes del globito (0 a 120) | 7 |

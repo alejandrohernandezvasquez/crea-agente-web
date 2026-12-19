@@ -5,7 +5,7 @@ Con `GUARDAR_CONVERSACIONES: "si"` en `wrangler.jsonc`, el Worker guarda cada tu
 El panel se protege con **Cloudflare Access**: Cloudflare pide un código que llega al correo del dueño antes de dejar pasar, y el Worker revisa además la firma de Access en cada visita. Sin `ACCESS_EQUIPO` y `ACCESS_AUD`, el panel no abre fuera de local (responde "todavía no está configurado"), pero las conversaciones se guardan igual.
 
 - **En local** (`http://localhost:PUERTO/admin/conversaciones`) abre sin Access, para probar.
-- **En `workers.dev`** no abre: Access solo protege rutas de un dominio propio. El panel se activa en el paso de dominio (`dominio.md`). Nunca actives Access para todo el `workers.dev` del Worker: bloquearía también el demo.
+- **En `workers.dev`** no abre: esta guía activa Access solo con dominio propio en Cloudflare, para poder proteger únicamente la ruta `/admin`. El panel se activa en el paso de dominio (`dominio.md`). Nunca actives Access para todo el `workers.dev` del Worker: bloquearía también el demo.
 
 ## 1. Activar el guardado en un sitio que ya tiene el agente (lo haces tú)
 

@@ -6,7 +6,7 @@ Todo lo que se hace en un panel lo hace el usuario en su navegador; tú le das e
 
 **Lo que nunca va en el chat:** la llave de Anthropic y la clave secreta de Turnstile. **Sí puede ir:** el subdominio `workers.dev`, la clave de sitio de Turnstile (es pública) y las líneas `[chat]` del registro del Worker.
 
-## Parte A · Al inicio (fase 1)
+## Parte A · Al inicio (fase 2)
 
 Antes de empezar, dale un mapa en tres líneas de lo que hará en el navegador:
 - Ahora (unos 10 minutos): dejar listo Anthropic (saldo, espacio de trabajo y límite de gasto) y ver su subdominio de Cloudflare.
@@ -20,9 +20,9 @@ Si en Cloudflare ve pantallas para crear, importar o **Implementar** (*Deploy*) 
 Explícalo en dos líneas: la llave es como la tarjeta de gasolina del agente; se paga por uso (centavos por conversación), aparte de su plan de Claude.
 
 1. Cuenta en https://platform.claude.com (la consola de Claude; antes console.anthropic.com), con su correo o con Google.
-2. **Saldo**: Settings → Billing → agregar al menos 5 dólares. Sin saldo, el agente responde "no disponible".
-3. **Espacio de trabajo por sitio**: Settings → Workspaces → Create workspace, con el nombre del sitio (por ejemplo, "Estudio Faro (demo)"). Así cada sitio tiene su llave y su gasto aparte, y se puede revocar sin afectar a los demás.
-4. **Límite de gasto**: en ese espacio de trabajo, Limits → límite mensual. Para un demo, de 5 a 10 dólares.
+2. **Saldo**: https://platform.claude.com/spending/billing → agregar al menos 5 dólares. Sin saldo, el agente responde "no disponible".
+3. **Espacio de trabajo por sitio**: https://platform.claude.com/settings/workspaces → **Create workspace**, con el nombre del sitio (por ejemplo, "Estudio Faro (demo)"). Así cada sitio tiene su llave y su gasto aparte, y se puede revocar sin afectar a los demás.
+4. **Límite de gasto**: https://platform.claude.com/spending/spend-limits → en **Workspace limits** elige ese espacio de trabajo → **Set limit** en **Monthly spend limit**. Para un demo, de 5 a 10 dólares. Al llegar al límite el chat responde "no disponible" hasta el mes siguiente o hasta que lo suba.
 
 La llave se crea después, en la fase 5 (`llave.md`), cuando ya existe `.dev.vars` para pegarla.
 
@@ -33,10 +33,15 @@ La llave se crea después, en la fase 5 (`llave.md`), cuando ya existe `.dev.var
 
 ### 3. GitHub (donde se guarda el código)
 
-1. Cuenta gratis en https://github.com si no tiene.
+1. Cuenta gratis en https://github.com si no tiene. Conecta la computadora con `taller.md` §5 y revisa el nombre y correo de los commits con §6.
 2. PROYECTO debe ser un repo git con remoto en GitHub (`git remote -v`):
-   - Sin `.git`: `git init -b main` y un primer commit del sitio tal como está.
-   - Sin remoto: si `gh auth status` responde, con su "sí" crea un repo **privado**: `gh repo create NOMBRE --private --source=. --push`. Si no hay `gh`, pídele que cree un repo privado vacío en github.com → New repository, que te pase la dirección, y haz `git remote add origin URL` y `git push -u origin main` con su "sí".
+   - Sin `.git`, en este orden, para que nada privado llegue a GitHub:
+     1. `git init -b main`.
+     2. Crea o completa `.gitignore` **antes** del primer `git add`: `.dev.vars*`, `.env*`, `.wrangler`, `node_modules`, `.DS_Store`, `pruebas/resultados.md`, más la carpeta de salida si el sitio tiene build (`dist`).
+     3. `git add -A`, revisa la lista con `git diff --cached --name-only` y corre `node "<BASE>/pruebas/secretos.mjs"` desde PROYECTO (`<BASE>`, §0 de SKILL.md). Busca además respaldos, bases de datos, `.zip`, hojas de cálculo con clientes y archivos con contraseñas: el escáner no los reconoce todos.
+     4. Saca lo que no deba ir (`git rm --cached ARCHIVO` y su línea en `.gitignore`), repite el paso 3 y solo entonces haz el commit.
+   - Con `.git` pero nunca revisado: corre el escáner antes de cualquier push. Si una llave ya está en un commit, hay que revocarla (`llave.md` §3).
+   - Sin remoto: con su "sí", crea un repo **privado**: `gh repo create NOMBRE --private --source=. --push`. En la ruta C el repo es el del asistente, nunca el del sitio.
 
 ## Parte B · Antes del primer push (fase 7)
 
@@ -55,12 +60,12 @@ Sin Turnstile el chat de producción responde "no disponible".
 2. Llena el formulario:
    - **Nombre del widget** (*Widget name*): el del sitio.
    - **Región** (*Region*): **Resto del mundo** (*Rest of World*). No se puede cambiar después.
-   - **Nombres de host** (*Hostname management*): agrega `NOMBRE-DEL-WORKER.SUBDOMINIO.workers.dev` (después, el dominio propio, `dominio.md`).
+   - **Nombres de host** (*Hostname management*): agrega `NOMBRE-DEL-WORKER.SUBDOMINIO.workers.dev` (después, el dominio propio, `dominio.md`). En la ruta C, agrega desde ahora también el dominio del sitio (`sitio-externo.md` §3).
    - **Modo** (*Widget mode*): **Administrado** (*Managed*).
    - Pre-autorización (*Pre-clearance*): no la actives.
    - **Crear** (*Create*).
 3. La **clave de sitio** (*Site key*) es pública: que te la pase en el chat. Ponla en `data-turnstile` del `<script>` del widget en todas las páginas (reemplaza `PENDIENTE`) y haz commit.
-4. La **clave secreta** (*Secret key*) no se pega en el chat. No hace falta que la guarde en una nota: en el paso 6 la copia directo de esta misma pantalla. Si la cierra, la vuelve a encontrar en **Turnstile** → su widget.
+4. La **clave secreta** (*Secret key*) no se pega en el chat. Que deje esta pestaña abierta: en el paso 6 la copia directo de ahí. Si la cerró, que entre a **Turnstile** → su widget → **Configuración** (*Settings*); si no la ve, que cree otro widget y cambies la clave de sitio.
 
 ### 5. Conectar el repo con Workers Builds
 

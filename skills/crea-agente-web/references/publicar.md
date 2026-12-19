@@ -47,6 +47,12 @@ Pide al usuario la dirección, que aparece en la página del Worker (`NOMBRE.SUB
 Si la pregunta real responde "no disponible", pide al usuario las líneas que empiezan con `[chat]` en dash.cloudflare.com → Workers y Pages → el Worker → Observabilidad (o Registros). No traen ninguna llave, así que las puede copiar al chat:
 - `ANTHROPIC_API_KEY no está configurada` o `Falta el secreto TURNSTILE_SECRETO`: falta ese secreto o su nombre está mal escrito (`cuentas.md` §6).
 - `Anthropic respondió 401`: la llave está mal copiada, venció o se revocó. Crea otra (`llave.md` §3).
-- `Anthropic respondió 400` o `403`: casi siempre falta saldo o se alcanzó el límite de gasto del espacio de trabajo.
+- `Anthropic respondió 400`: revisa, en este orden y antes de pagar nada: (1) el alcance de la llave: si dice *Organization*, crea otra para el espacio de trabajo del sitio (`llave.md` §1); (2) el límite de gasto del espacio de trabajo; (3) el saldo.
+- `Anthropic respondió 402`: problema con el pago o el saldo de la cuenta.
+- `Anthropic respondió 403`: la persona ligada a la llave no tiene permiso en ese espacio de trabajo.
+- `Anthropic respondió 429`: demasiadas solicitudes juntas o tope de la cuenta. Si se quita en un minuto, no hay que hacer nada; si sigue, revisa los límites en la consola.
+- `Anthropic respondió 500` o `529`: falla o saturación de Anthropic. Espera unos minutos.
 
 Deja la dirección para que el usuario pruebe el demo en su celular.
+
+En la ruta C, con todo lo anterior en orden, sigue `sitio-externo.md` §4 y §5 para pegar el chat en el sitio.

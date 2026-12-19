@@ -1,6 +1,6 @@
 ---
 name: crea-agente-web
-description: Agrega, actualiza o afina un agente de chat con IA (globo de chat + Worker de Cloudflare que llama a Anthropic) en un sitio web, con el código probado de la base pública "crea-agente-web". Guía por fases desde cero, cuentas incluidas, y publica con el flujo Claude Code → GitHub → Cloudflare Workers Builds. Úsala siempre que el usuario pida poner, crear, montar, actualizar, afinar o publicar el agente, asistente o chatbot de un sitio ("ponle un agente a mi sitio", "agrega el chat", "actualiza el agente con lo nuevo de la base", "afina las respuestas del asistente", "publica el agente"), aunque no nombre la skill. No sirve para mejorar el código del agente para todos los sitios: eso se hace en el repo de la base.
+description: Agrega, actualiza o afina un agente de chat con IA (globo de chat + Worker de Cloudflare que llama a Anthropic) en cualquier sitio web: uno nuevo que la skill construye, uno existente en HTML, Astro o Vite, o uno en WordPress, Wix, Shopify, Netlify, PHP u otra plataforma, donde se pega una línea de código. Usa el código probado de la base pública "crea-agente-web". Guía por fases desde cero, cuentas incluidas, y publica con el flujo Claude Code → GitHub → Cloudflare Workers Builds. Úsala siempre que el usuario pida poner, crear, montar, actualizar, afinar o publicar el agente, asistente o chatbot de un sitio ("ponle un agente a mi sitio", "quiero un sitio nuevo con chat", "un chatbot para mi WordPress", "agrega el chat", "actualiza el agente con lo nuevo de la base", "afina las respuestas del asistente", "publica el agente"), aunque no nombre la skill. No sirve para mejorar el código del agente para todos los sitios: eso se hace en el repo de la base.
 ---
 
 # Agente de chat en un sitio web
@@ -13,6 +13,7 @@ Se trabaja **siempre desde el proyecto del sitio** (la carpeta de esta sesión, 
 - Español de México, de tú. Lo que ve el visitante del sitio va siempre de usted.
 - **Por fases.** Al terminar cada fase, resume en 2 o 3 líneas qué se logró y espera a que escriba "listo". Máximo 3 preguntas a la vez; si dice "tú decide", decide y sigue.
 - Si algo falla, di en una frase qué pasó y cuál es el siguiente paso.
+- Las fases de esta skill van del 0 al 7. Di siempre el número y el nombre ("Fase 3 · Entrevista") y no lo mezcles con pasos de otro prompt.
 - Al empezar, revisa qué ya existe (cuentas, `agente/`, `.dev.vars`, remoto, Worker) y retoma en la fase que toca.
 
 ## Reglas que no se rompen
@@ -24,7 +25,8 @@ Se trabaja **siempre desde el proyecto del sitio** (la carpeta de esta sesión, 
 - **La base solo se lee.** Una mejora que sirva a todos los sitios se propone al usuario para la base; después cada sitio la trae con el modo **actualizar**.
 - **Archivos de la base**: `agente/worker.js`, `agente/conversaciones.js`, `public/agente-web/widget.js`, `pruebas/ejecutar.mjs`, `pruebas/seguridad.mjs`, `pruebas/secretos.mjs`, `pruebas/conversaciones.mjs`. Se copian tal cual y el modo actualizar los reemplaza. **Archivos del sitio** (se afinan aquí): `contexto/negocio.md`, `pruebas/config.json`, `pruebas/preguntas.md`, `wrangler.jsonc`, los atributos del `<script>` del widget, `public/_headers` y las imágenes opcionales del globo y del avatar.
 - **Copia propia.** Si este sitio necesita algo que no se logra con sus archivos ni con los atributos del widget, se puede editar aquí un archivo de la base, con OK, siguiendo `references/copia-propia.md`.
-- Del sitio solo se toca la etiqueta `<script>` del widget y, en sitios estáticos, su traslado a `public/`. No cambies diseño, textos ni comportamiento.
+- Del sitio solo se toca la etiqueta `<script>` del widget y, en sitios estáticos de la ruta A, su traslado a `public/`. No cambies diseño, textos ni comportamiento. La excepción es la ruta B, donde el sitio lo construyes tú.
+- **No tumbes un sitio que ya funciona.** Antes de mover archivos, hacer push o tocar un dominio, la ruta (`references/rutas.md`) debe estar decidida y aprobada. En la duda, ruta C: no toca el sitio actual.
 - No inventes datos del negocio. En un demo, propón datos ficticios verosímiles, márcalos como tales (teléfonos con 000, correos `.example`) y espera aprobación.
 
 ## 0. Descargar la base a una carpeta temporal
@@ -35,7 +37,7 @@ Se trabaja **siempre desde el proyecto del sitio** (la carpeta de esta sesión, 
    rm -rf "${TMPDIR:-/tmp}/crea-agente-base"
    git clone --quiet --filter=blob:none --branch main https://github.com/alejandrohernandezvasquez/crea-agente-web.git "${TMPDIR:-/tmp}/crea-agente-base"
    ```
-   Si falla, revisa la conexión y que `git --version` responda (si falta Git: Windows `winget install --id Git.Git -e --source winget`; Mac, acepta instalar las herramientas de línea de comandos cuando el sistema lo ofrezca).
+   Si falla, revisa la conexión y que `git --version` responda (si falta Git, `references/taller.md`).
 3. `BASE_COMMIT` = `git -C "<BASE>" rev-parse --short HEAD`. El porqué de cada decisión está en `<BASE>/docs/arquitectura.md`.
 4. Para copiar un archivo de la base: `git -C "<BASE>" show HEAD:<ruta> > <destino>`. Las plantillas están en `<BASE>/skills/crea-agente-web/plantillas/`.
 5. Al terminar, o si se interrumpe el trabajo, borra la carpeta temporal: `rm -rf "${TMPDIR:-/tmp}/crea-agente-base"`.
@@ -52,15 +54,22 @@ Antes de cualquier cambio, aplica la **revisión de alcance** de `references/det
 
 ## 2. Modo crear (fases)
 
+| Ruta | Para quién | Qué cambia |
+|---|---|---|
+| **A · Integrado** | Sitio en archivos (HTML, Astro o Vite estáticos) que no está publicado o ya está en Cloudflare Workers | Un solo Worker sirve el sitio y el chat |
+| **B · Sitio nuevo** | No tiene sitio | La skill construye una página y sigue como la A |
+| **C · Aparte** | WordPress, Wix, Shopify, PHP, Netlify, Vercel u otra plataforma | El sitio se queda donde está; el asistente vive en su carpeta y su Worker, y se pega una etiqueta |
+
 | Fase | Qué se hace | Guía |
 |---|---|---|
-| 1 · Cuentas | Anthropic con saldo y límite de gasto, Cloudflare y GitHub; el sitio en un repo de GitHub | `references/cuentas.md` parte A |
-| 2 · Revisión del sitio | Tipo de sitio, Worker, colores del globo y botones flotantes; tabla y confirmación | `references/detectar.md` |
-| 3 · Entrevista | Datos del negocio, presentación del chat y si se guardan las conversaciones; un bloque por mensaje y resumen final | `references/entrevista.md` |
-| 4 · Copiar y conectar | Archivos de la base, `wrangler.jsonc`, `.dev.vars` con la terminal, `negocio.md`, `<script>` del widget, aviso de privacidad | `references/copiar-y-conectar.md`, `references/privacidad.md` |
+| 0 · Taller | Git, Node 22.19 o más y GitHub CLI instalados | `references/taller.md` §1 a §4 |
+| 1 · Ruta y revisión | Elegir la ruta A, B o C **antes de que el usuario cree cuentas o pague**; después, tipo de sitio, Worker, colores del globo y botones flotantes; tabla y confirmación | `references/rutas.md`, `references/detectar.md` |
+| 2 · Cuentas | Anthropic con saldo y límite de gasto, Cloudflare y GitHub; la carpeta en un repo de GitHub, sin archivos privados | `references/cuentas.md` parte A, `references/taller.md` §5 y §6 |
+| 3 · Entrevista | Datos del negocio, presentación del chat y si se guardan las conversaciones; un bloque por mensaje y resumen final. En la ruta B, además se construye el sitio | `references/entrevista.md`, `references/sitio-nuevo.md` |
+| 4 · Copiar y conectar | En la ruta C, primero la página de prueba. Archivos de la base, `wrangler.jsonc`, `.dev.vars` con la terminal, `negocio.md`, `<script>` del widget, aviso de privacidad | `references/copiar-y-conectar.md`, `references/privacidad.md`, `references/sitio-externo.md` (ruta C) |
 | 5 · Llave y prueba local | El usuario pega la llave en su editor; pruebas de seguridad y de respuestas | `references/llave.md`, `references/pruebas.md` |
 | 6 · Guardar | `node pruebas/secretos.mjs` sin hallazgos, `.dev.vars` fuera de `git status --short` y commit local. Sin push | — |
-| 7 · Publicar | Checklist de seguridad, Turnstile, conectar Workers Builds, secretos, push con OK y verificación. El panel de conversaciones se activa con el dominio propio | `references/operacion.md` §1, `references/cuentas.md` parte B, `references/publicar.md` |
+| 7 · Publicar | Checklist de seguridad, Turnstile, conectar Workers Builds, secretos, push con OK y verificación. En la ruta C, al final se pega la etiqueta en el sitio. El panel de conversaciones se activa con el dominio propio | `references/operacion.md` §1, `references/cuentas.md` parte B, `references/publicar.md`, `references/sitio-externo.md` §4 y §5 |
 
 ## 3. Modo actualizar
 
