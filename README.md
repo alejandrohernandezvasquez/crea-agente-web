@@ -56,6 +56,29 @@ Para actualizar la skill más adelante, vuelve a correr el mismo comando del cam
 
 No necesitas saber programar ni usar la terminal: la skill te pide solo lo que se hace en un navegador (crear cuentas, copiar claves) y lo demás lo hace Claude.
 
+## Lo que harás tú en el navegador
+
+Claude te guía clic por clic y espera tu "listo" en cada paso. Si tu panel está en inglés o algo no se ve igual, mándale una captura. Esto es lo que te va a tocar:
+
+| Cuándo | Dónde | Qué haces | Tiempo |
+|---|---|---|---|
+| Al inicio | [Consola de Claude](https://platform.claude.com) | Agregas saldo, creas un espacio de trabajo solo para tu sitio y le pones un límite de gasto mensual | 5 min |
+| Al inicio | [Cloudflare](https://dash.cloudflare.com) | Abres **Workers y Pages** y le dices a Claude tu subdominio `workers.dev` | 2 min |
+| Antes de probar | Consola de Claude | Creas la llave del agente y la pegas en un archivo que Claude te abre en tu Bloc de notas. Si te deja elegir cuándo vence, escoge sin vencimiento | 3 min |
+| Al publicar | Cloudflare → **Turnstile** | Creas el filtro anti-robots y le pasas a Claude la **clave de sitio** | 3 min |
+| Al publicar | Cloudflare → **Workers y Pages** | Conectas tu repo de GitHub para que el sitio se publique solo con cada cambio | 5 min |
+| Al publicar | Cloudflare → tu Worker → **Configuración → Variables y secretos** | Guardas dos secretos: `ANTHROPIC_API_KEY` y `TURNSTILE_SECRETO` | 3 min |
+
+**Qué va en el chat y qué no:**
+
+| ✅ Sí se lo puedes pasar a Claude | ❌ Nunca lo pegues en el chat |
+|---|---|
+| Tu subdominio `workers.dev` | La llave de Anthropic (empieza con `sk-ant-`) |
+| La clave de sitio de Turnstile (es pública) | La clave secreta de Turnstile |
+| Capturas de pantalla y mensajes de error, revisando antes que no se vea ninguna llave o clave secreta | Contraseñas o códigos de verificación |
+
+Si pegaste por error una llave o clave secreta, bórrala del chat, revócala y crea otra. Claude te dice dónde.
+
 ## Cómo funciona
 
 ```mermaid
