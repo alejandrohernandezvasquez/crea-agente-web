@@ -13,3 +13,4 @@ Agente de chat con IA para sitios web: un Cloudflare Worker (`src/index.js`, con
   - `node pruebas/conversaciones.mjs` (panel y Cloudflare Access; no gasta en Anthropic)
   - `node pruebas/secretos.mjs` (escáner de secretos; córrelo antes de cada commit)
 - Si cambias el comportamiento del Worker o del widget, actualiza también la skill y `docs/arquitectura.md`.
+- Si para probar enlazaste `~/.claude/skills/crea-agente-web` a la carpeta `skills/crea-agente-web` de este repo (junction en Windows, enlace simbólico en Mac), quita el enlace antes de usar el comando de instalación del README: ese comando borra la carpeta de la skill y podría borrar tu copia del repo. En Windows, `cmd /c rmdir "%USERPROFILE%\.claude\skills\crea-agente-web"` (nunca `Remove-Item -Recurse`); en Mac, `rm ~/.claude/skills/crea-agente-web` (sin `-r` ni barra al final).
