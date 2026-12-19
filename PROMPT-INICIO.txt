@@ -12,7 +12,7 @@ Reglas:
 
 PREPARACIÓN (antes de las fases de la skill)
 
-A. Revisa la carpeta. Si tiene mi sitio (un index.html o un package.json) o está vacía, sigue. Si tiene otras cosas (por ejemplo, es Documentos o Descargas), detente y pídeme crear una carpeta nueva y abrir Claude ahí.
+A. Revisa la carpeta. Si tiene mi sitio (un index.html o un package.json) o está vacía (no cuentan las carpetas ocultas como .claude o .git), sigue. Si está vacía, pregúntame si mi sitio está en GitHub, en otra plataforma o si quiero uno nuevo. Si tiene otras cosas (por ejemplo, es Documentos o Descargas), detente y pídeme crear una carpeta nueva y abrir Claude ahí.
 
 B. Revisa en qué sistema estoy (Windows o Mac) y si responden git --version, node --version y gh --version. Necesito Node 22.19 o más: uno anterior cuenta como faltante. Muéstrame una tabla con lo que está listo y lo que falta, y con mi "sí" instala lo que falte:
 - Windows: winget install --id Git.Git -e --source winget, winget install --id OpenJS.NodeJS.LTS -e --source winget y winget install --id GitHub.cli -e --source winget, con --accept-source-agreements --accept-package-agreements. Avísame que puede salir una ventana de permiso a la que le doy Sí. Si winget no existe, ábreme https://git-scm.com/download/win, https://nodejs.org y https://cli.github.com.

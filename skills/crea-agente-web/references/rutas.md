@@ -7,7 +7,13 @@ Se decide **antes** de crear cuentas, pagar saldo, mover archivos o subir algo. 
 1. ¿Ya tienes sitio web? Si sí, ¿cuál es su dirección y con qué se hizo (WordPress, Wix, Shopify, alguien me lo programó, no sé)?
 2. ¿Tienes los archivos del sitio en esta carpeta?
 
-Si los archivos están en su GitHub y no en la computadora, conecta GitHub (`taller.md` §5) y descárgalos en la carpeta vacía con `gh repo clone DUEÑO/REPO .`; después sigue con el §2.
+Si los archivos están en su GitHub y no en la computadora, conecta GitHub (`taller.md` §5) y descárgalos en la carpeta vacía. `gh repo clone` falla si ya existe `.claude/`, que Claude crea al guardar permisos; así funciona siempre (`RAMA` es la principal: `gh repo view DUEÑO/REPO --json defaultBranchRef --jq .defaultBranchRef.name`):
+
+```bash
+git init -b RAMA && git remote add origin https://github.com/DUEÑO/REPO.git && git fetch origin && git checkout -B RAMA --track origin/RAMA
+```
+
+Después sigue con el §2. Una carpeta cuenta como vacía aunque tenga carpetas ocultas como `.claude` o `.git`.
 
 Si tiene dirección pero no sabe con qué se hizo, míralo tú: `curl -sIL DIRECCION` y `curl -sL DIRECCION | head -c 20000`.
 

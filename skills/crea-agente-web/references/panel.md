@@ -7,6 +7,12 @@ El panel se protege con **Cloudflare Access**: Cloudflare pide un código que ll
 - **En local** (`http://localhost:PUERTO/admin/conversaciones`) abre sin Access, para probar.
 - **En `workers.dev`** no abre: esta guía activa Access solo con dominio propio en Cloudflare, para poder proteger únicamente la ruta `/admin`. El panel se activa en el paso de dominio (`dominio.md`). Nunca actives Access para todo el `workers.dev` del Worker: bloquearía también el demo.
 
+## En la ruta C (chat pegado en otra plataforma)
+
+El panel vive en el Worker del asistente, no en el sitio: `www.negocio.com/admin/conversaciones` es del WordPress o Wix y no lo muestra. Para abrirlo hace falta un dominio propio **administrado en Cloudflare** y conectado al Worker del asistente, por ejemplo uno aparte, comprado solo para esto. **No muevas el dominio del sitio a Cloudflare solo por el panel**: puede afectar el sitio y el correo.
+
+Orden obligatorio: primero el dominio del asistente y Access funcionando (§2 y §3), después `GUARDAR_CONVERSACIONES: "si"`. Nunca actives el guardado sin un panel que abra.
+
 ## 1. Activar el guardado en un sitio que ya tiene el agente (lo haces tú)
 
 En un alta nueva esto ya sale de la entrevista (`copiar-y-conectar.md` §3 y §8). Para activarlo después:

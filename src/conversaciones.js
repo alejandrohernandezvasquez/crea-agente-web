@@ -128,13 +128,17 @@ export function ocultarDatosSensibles(texto) {
     .replace(/\b[A-Z]{4}\d{6}[HM][A-Z]{5}[A-Z0-9]\d\b/gi, "[CURP oculta]");
 }
 
-function paginaDeOrigen(request) {
+// Ruta de la página donde se usó el chat. Si el chat va pegado en un sitio de otro dominio, lleva
+// también el dominio: solo si coincide con Origin, que el Worker ya comparó con ORIGENES_PERMITIDOS.
+// Entre dominios, el navegador suele mandar solo el dominio, sin la ruta.
+export function paginaDeOrigen(request) {
   const referer = request.headers.get("referer");
   if (!referer) return null;
   try {
     const origen = new URL(referer);
-    if (origen.host !== new URL(request.url).host) return null;
-    return origen.pathname.slice(0, 200);
+    if (origen.host === new URL(request.url).host) return origen.pathname.slice(0, 200);
+    if (origen.origin !== request.headers.get("origin")) return null;
+    return (origen.host + origen.pathname).slice(0, 200);
   } catch {
     return null;
   }

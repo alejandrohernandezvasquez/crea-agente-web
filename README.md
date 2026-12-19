@@ -200,7 +200,7 @@ flowchart LR
 | Opción | Qué pasa |
 |---|---|
 | **No guardar** (predeterminada) | El historial vive solo en la página abierta del visitante; al cerrarla, desaparece. En el servidor solo queda un contador de mensajes del día |
-| **Guardar 30 días con panel** | Cada conversación se guarda 30 días y se borra sola. El dueño las lee en `tusitio.com/admin/conversaciones`, entrando con un código que le llega a su correo (Cloudflare Access, gratis). El chat avisa al visitante que se guarda y el aviso de privacidad lo explica |
+| **Guardar 30 días con panel** | Cada conversación se guarda 30 días y se borra sola. El dueño las lee en `tusitio.com/admin/conversaciones`, entrando con un código que le llega a su correo (Cloudflare Access, gratis). Necesita un dominio propio en Cloudflare, así que **no aplica si pegas el chat en WordPress, Wix, Shopify u otra plataforma**. El chat avisa al visitante que se guarda y el aviso de privacidad lo explica |
 
 Los detalles técnicos y el porqué de cada decisión están en [`docs/arquitectura.md`](docs/arquitectura.md).
 
@@ -291,6 +291,7 @@ El costo real depende del largo de tu `negocio.md` y de las conversaciones. Revi
 
 ## Limitaciones
 
+- **Qué está probado.** El recorrido completo, de la instalación al chat publicado, se hizo en Windows con un sitio HTML. Pegar el chat en otro dominio y un sitio Astro se probaron en local. WordPress, Wix, Shopify y Mac siguen su documentación oficial, pero aún no se prueban en un caso real: si algo no coincide, [abre un issue](https://github.com/alejandrohernandezvasquez/crea-agente-web/issues).
 - Si tu sitio ya está publicado fuera de Cloudflare Workers, se queda donde está y el chat se pega con una línea de código. Mudarlo a Cloudflare es posible, pero es otro proyecto y con más riesgo.
 - Algunas plataformas piden un plan de pago para agregar código. Revísalo en la tuya antes de empezar.
 - El sitio nuevo que construye la skill es una página informativa: sin tienda, pagos, reservas ni formularios.

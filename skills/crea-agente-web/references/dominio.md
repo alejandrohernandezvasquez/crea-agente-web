@@ -1,6 +1,6 @@
 # Del demo al dominio propio
 
-Solo rutas A y B: en la ruta C el dominio no se mueve.
+Solo rutas A y B: en la ruta C el dominio del sitio no se mueve. La única excepción es un dominio aparte para el panel (`panel.md`, "En la ruta C"): se siguen los pasos 1 a 4 con ese dominio, nunca con el del sitio.
 
 Se hace cuando el dueño del sitio valida el demo. Cada paso en Cloudflare o en el registrador lo hace el usuario, o se hace con su OK explícito.
 

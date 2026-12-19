@@ -23,6 +23,7 @@ Antes de preguntar, lee el contenido del sitio (páginas y textos) y extrae lo q
    - **WhatsApp**: el mismo del contacto humano, solo dígitos con lada de país (en México, `52` y los 10 dígitos, sin el 1 intermedio). En demos, un número con 000.
    - **Avatar**: el logo o símbolo del cliente, legible sobre fondo oscuro (SVG o PNG con fondo transparente). Si no hay, dibuja uno propio sencillo con los colores del acento, o deja la esfera del widget. Nunca imágenes de bancos de imágenes.
 12. **¿Guardar las conversaciones?** Explícalo en dos líneas y deja elegir:
+   - En la **ruta C**, no lo ofrezcas como una opción normal: di que queda en "No guardar" y por qué. El panel solo abre con un dominio propio administrado en Cloudflare, y el sitio de la ruta C no lo tiene ahí: se guardarían datos de visitantes que nadie podría consultar. Si insiste, sigue `panel.md`, sección "En la ruta C", antes de activarlo.
    - **No guardar** (predeterminado): el historial vive solo en el navegador del visitante; nadie puede revisarlo después.
    - **Guardar 30 días con panel**: cada conversación se guarda 30 días y se borra sola; el dueño la consulta en `/admin/conversaciones` entrando con un código que le llega a su correo (Cloudflare Access). Sirve para ver qué preguntan los visitantes y afinar respuestas. Requiere mencionarlo en el aviso de privacidad (`privacidad.md`), y el panel abre en internet solo con dominio propio (`panel.md`); mientras tanto las conversaciones se guardan igual. Pide el correo del dueño que podrá entrar al panel.
 

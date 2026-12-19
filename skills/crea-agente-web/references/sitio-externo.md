@@ -9,8 +9,8 @@ Antes de crear cuentas. Los nombres de los menús cambian: si algo no coincide, 
 | Plataforma | Dónde se pega | Ojo |
 |---|---|---|
 | WordPress instalado en un hosting | Con un plugin para insertar código en el pie de página (footer) | Que elija uno conocido y actualizado. No edites `functions.php` ni archivos del tema |
-| WordPress.com | Igual, si su plan permite plugins | Los planes que no los permiten no aceptan `<script>` |
-| Wix | Configuración → Código personalizado (*Custom Code*), en todas las páginas, al final del *body* | Puede pedir plan de pago con dominio conectado |
+| WordPress.com | Igual, si su plan permite plugins y activó las funciones de hosting | Los planes que no los permiten no aceptan `<script>` |
+| Wix | Configuración → Código personalizado (*Custom Code*), en todas las páginas, al final del *body* | Pide el sitio publicado y con un dominio conectado. Si cambia de dominio, Wix borra el código: hay que pegarlo otra vez y actualizar el §3 |
 | Shopify | Tienda online → Temas → Editar código → `layout/theme.liquid`, justo antes de `</body>` | Que antes duplique el tema, para poder regresar |
 | Squarespace | Inyección de código (*Code Injection*) → Pie de página | Puede pedir un plan superior |
 | Webflow | Configuración del sitio → *Custom code* → *Footer code*, y volver a publicar | Puede pedir plan de pago |
@@ -73,5 +73,6 @@ Si el sitio tiene CSP propia, debe permitir `https://NOMBRE.SUBDOMINIO.workers.d
 - **Quitar el chat** = borrar la etiqueta. El sitio queda como estaba.
 - **Actualizar respuestas** no requiere tocar el sitio: se cambia en PROYECTO y se publica.
 - **Cambios de aspecto** (colores, saludo, sugerencias) van en la etiqueta: hay que volver a pegarla. Actualiza también `ETIQUETA.html`.
-- **Dominio**: no hay que mover el dominio a Cloudflare. Se salta `dominio.md`, salvo que quiera el panel de conversaciones (`panel.md`), que en esta guía necesita un dominio propio en Cloudflare.
+- **Dominio**: no hay que mover el dominio a Cloudflare. Se salta `dominio.md`.
+- **Guardar conversaciones**: queda en "No guardar" (`panel.md`, "En la ruta C").
 - **Aviso de privacidad**: se actualiza el del sitio real (`privacidad.md`).

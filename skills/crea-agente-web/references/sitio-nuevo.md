@@ -28,4 +28,4 @@ Todo va dentro de `public/`: `index.html`, `estilos.css`, imágenes, `404.html` 
 
 ## 4. Mostrar y ajustar
 
-Abre la página en la vista previa, en tamaño de escritorio y de celular, y pide su opinión con una pregunta concreta. Haz los ajustes antes de seguir. Cuando la apruebe, sigue como la ruta A: ya está en `public/`, así que se salta el paso de mover archivos.
+Todavía no existe el servidor local (llega en la fase 4): abre `public/index.html` en el navegador de la app o en el del usuario, en tamaño de escritorio y de celular, y pide su opinión con una pregunta concreta. Haz los ajustes antes de seguir. Cuando la apruebe, sigue como la ruta A: ya está en `public/`, así que se salta el paso de mover archivos.

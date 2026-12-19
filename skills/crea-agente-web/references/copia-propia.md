@@ -24,10 +24,12 @@ Los archivos de la base (`agente/worker.js`, `agente/conversaciones.js`, `public
 
 ## 3. En el modo actualizar
 
+`--strip-trailing-cr` ignora los fines de línea: en Windows, Git los cambia al descargar y sin eso todos los archivos parecerían distintos.
+
 Para cada archivo de la base en PROYECTO (ruta de la base en la tabla de `copiar-y-conectar.md` §2):
 
 ```bash
-git -C "<BASE>" show <VERSION>:<ruta en la base> | diff -q - <ruta en PROYECTO>
+git -C "<BASE>" show <VERSION>:<ruta en la base> | diff -q --strip-trailing-cr - <ruta en PROYECTO>
 ```
 
 | Archivo | Anotado en `agente/PROPIOS` | Qué hacer |
@@ -37,4 +39,4 @@ git -C "<BASE>" show <VERSION>:<ruta en la base> | diff -q - <ruta en PROYECTO>
 | Distinto | No | Detente: es un cambio sin anotar. Muestra la diferencia y pregunta si se anota como propio o se reemplaza |
 | Igual a `<VERSION>` | Sí | Ya no es propio: quita la línea y reemplázalo |
 
-**Anterior a v1.0**: si `agente/VERSION` no existe o su commit no está en la base, no hay contra qué comparar. Compara por contenido contra `HEAD` (`git -C "<BASE>" show HEAD:<ruta en la base> | diff -q - <ruta en PROYECTO>`): los iguales ya están al día; los anotados en `agente/PROPIOS` siguen la fila "Distinto / Sí" usando `HEAD`; para los demás distintos, muestra la diferencia y pregunta archivo por archivo si se reemplaza (lo normal: es código viejo de la base) o se anota como propio.
+**Anterior a v1.0**: si `agente/VERSION` no existe o su commit no está en la base, no hay contra qué comparar. Compara por contenido contra `HEAD` (`git -C "<BASE>" show HEAD:<ruta en la base> | diff -q --strip-trailing-cr - <ruta en PROYECTO>`): los iguales ya están al día; los anotados en `agente/PROPIOS` siguen la fila "Distinto / Sí" usando `HEAD`; para los demás distintos, muestra la diferencia y pregunta archivo por archivo si se reemplaza (lo normal: es código viejo de la base) o se anota como propio.

@@ -56,6 +56,7 @@ Necesita su cuenta de GitHub (`cuentas.md` §3). GitHub ya no acepta la contrase
    ```
    gh auth login --hostname github.com --git-protocol https --web
    ```
+   En Mac, si `gh` se instaló en la carpeta del usuario (§3), el comando empieza con `~/.local/bin/gh` en lugar de `gh`.
    La terminal muestra un código de 8 letras y abre el navegador: escribe ahí el código y da clic en **Authorize**. Si el navegador no se abre, entra a https://github.com/login/device. El código no es una contraseña, pero que no lo comparta.
 3. Corre `gh auth setup-git`, para que Git use esa sesión.
 

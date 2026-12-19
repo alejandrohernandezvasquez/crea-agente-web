@@ -113,6 +113,11 @@ revisar(
     /noindex/.test(cabeceras.get("x-robots-tag")) &&
     /frame-ancestors 'none'/.test(cabeceras.get("content-security-policy"))
 );
+const chat = (referer, origin) =>
+  m.paginaDeOrigen({ url: "https://asistente.example/api/chat", headers: new Headers({ referer, ...(origin ? { origin } : {}) }) });
+revisar("guarda la ruta de la página del propio sitio", chat("https://asistente.example/precios?x=1") === "/precios");
+revisar("con el chat en otro dominio autorizado, guarda dominio y ruta", chat("https://negocio.example/", "https://negocio.example") === "negocio.example/");
+revisar("no guarda una página que no coincide con el origen", chat("https://ajeno.example/a", "https://negocio.example") === null);
 revisar("sin el binding CONVERSACIONES no se guarda aunque la variable diga si", !m.guardaConversaciones({ GUARDAR_CONVERSACIONES: "si" }));
 revisar("con GUARDAR_CONVERSACIONES en no no se guarda", !m.guardaConversaciones({ GUARDAR_CONVERSACIONES: "no", CONVERSACIONES: {} }));
 globalThis.fetch = fetchOriginal;
