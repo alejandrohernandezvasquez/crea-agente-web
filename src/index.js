@@ -117,20 +117,22 @@ export default {
     const url = new URL(request.url);
 
     if (url.pathname === "/api/chat") {
-      // Interruptor: AGENTE_ACTIVO="no" (o false, 0, off, apagado) apaga el chat sin gastar en
-      // Anthropic; el sitio sigue en línea. Sin la variable, el chat queda activo.
-      if (VALORES_APAGADO.has(String(env.AGENTE_ACTIVO ?? "si").trim().toLowerCase())) {
-        return json({ error: MENSAJE_NO_DISPONIBLE }, 503);
+      // Chat incrustado en un sitio de otro dominio: solo los de ORIGENES_PERMITIDOS reciben permiso (CORS).
+      const permiso = permisoOrigen(request, env, url);
+      if (permiso && request.method === "OPTIONS") {
+        return new Response(null, {
+          status: 204,
+          headers: {
+            ...permiso,
+            "access-control-allow-methods": "POST",
+            "access-control-allow-headers": "content-type, x-verificacion",
+            "access-control-max-age": "86400",
+          },
+        });
       }
-      if (request.method !== "POST") {
-        return json({ error: "Método no permitido." }, 405, { Allow: "POST" });
-      }
-      try {
-        return await manejarChat(request, env, url, ctx);
-      } catch (err) {
-        console.error("[chat] Error inesperado:", err?.name || "error");
-        return json({ error: MENSAJE_NO_DISPONIBLE }, 503);
-      }
+      const respuesta = await atenderChat(request, env, url, ctx);
+      for (const [nombre, valor] of Object.entries(permiso || {})) respuesta.headers.set(nombre, valor);
+      return respuesta;
     }
 
     // Panel privado de conversaciones (solo si el sitio las guarda; protegido con Cloudflare Access).
@@ -143,6 +145,35 @@ export default {
     return json({ error: "No encontrado." }, 404);
   },
 };
+
+async function atenderChat(request, env, url, ctx) {
+  // Interruptor: AGENTE_ACTIVO="no" (o false, 0, off, apagado) apaga el chat sin gastar en
+  // Anthropic; el sitio sigue en línea. Sin la variable, el chat queda activo.
+  if (VALORES_APAGADO.has(String(env.AGENTE_ACTIVO ?? "si").trim().toLowerCase())) {
+    return json({ error: MENSAJE_NO_DISPONIBLE }, 503);
+  }
+  if (request.method !== "POST") {
+    return json({ error: "Método no permitido." }, 405, { Allow: "POST" });
+  }
+  try {
+    return await manejarChat(request, env, url, ctx);
+  } catch (err) {
+    console.error("[chat] Error inesperado:", err?.name || "error");
+    return json({ error: MENSAJE_NO_DISPONIBLE }, 503);
+  }
+}
+
+// Cabeceras CORS para un origen de ORIGENES_PERMITIDOS; null si es el propio dominio o uno ajeno.
+// Nunca "*": se repite solo el origen exacto que está en la lista.
+function permisoOrigen(request, env, url) {
+  const origen = request.headers.get("origin");
+  if (!origen || origen === url.origin || !origenesPermitidos(env).includes(origen)) return null;
+  return {
+    "access-control-allow-origin": origen,
+    "access-control-expose-headers": "retry-after",
+    vary: "Origin",
+  };
+}
 
 // Agrega las cabeceras de seguridad sin pisar las que el sitio ya defina (por ejemplo en public/_headers).
 function conCabeceras(respuesta, url) {
@@ -568,7 +599,8 @@ function origenesPermitidos(env) {
     .split(",")
     .map((o) => {
       try {
-        return new URL(o.trim()).origin;
+        const direccion = new URL(o.trim());
+        return /^https?:$/.test(direccion.protocol) ? direccion.origin : null;
       } catch {
         return null;
       }

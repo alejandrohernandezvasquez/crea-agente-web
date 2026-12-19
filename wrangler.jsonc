@@ -32,7 +32,7 @@
   ],
   "vars": {
     // Orígenes de navegador aceptados además del propio dominio del Worker, separados por comas.
-    // Hoy el widget solo funciona en el mismo dominio: el Worker no responde CORS.
+    // Se llena solo cuando el chat va pegado en un sitio que vive en otra plataforma (WordPress, Wix…).
     // Ejemplo: "https://www.cliente.com,https://cliente.com".
     "ORIGENES_PERMITIDOS": "",
     // "no" apaga el chat de inmediato sin gastar en Anthropic (el sitio sigue en línea).

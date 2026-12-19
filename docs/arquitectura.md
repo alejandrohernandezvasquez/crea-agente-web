@@ -11,8 +11,9 @@ Navegador (widget.js)  ──POST /api/chat──▶  Cloudflare Worker (src/ind
         └──────── respuesta en JSON ──────────┘  topes diarios (Durable Object SQLite)
 ```
 
-- **Un solo Worker sirve el sitio y la API.** Los archivos de `public/` se sirven como estáticos y el Worker atiende solo `POST /api/chat`. Página y API viven en la misma dirección, así que no hace falta CORS, ni en `workers.dev` ni en el dominio propio. *Descartado:* un Worker del agente aparte con CORS, o un iframe.
-- **El agente se agrega al Worker que ya publica el sitio** (Workers Builds). El widget es un solo `widget.js` con Shadow DOM: el diseño del sitio no cambia y los estilos de uno no afectan al otro.
+- **Un solo Worker sirve el sitio y la API.** Los archivos de `public/` se sirven como estáticos y el Worker atiende solo `POST /api/chat`. Página y API viven en la misma dirección, así que no hace falta CORS. Es la ruta A (sitio existente en archivos) y la B (sitio nuevo).
+- **Para sitios que no conviene mover, el asistente va aparte** (ruta C: WordPress, Wix, Shopify, PHP, Netlify…). El mismo código se publica en su propio Worker y el sitio carga `widget.js` desde ahí; el widget manda los mensajes al dominio del que se cargó. El Worker da permiso (CORS) solo a los dominios exactos de `ORIGENES_PERMITIDOS`, nunca `*`, y Turnstile comprueba que el token venga de uno de ellos. *Descartado:* un iframe (no se adapta al tamaño del globo y choca con `frame-ancestors`) o un plugin por plataforma (muchas piezas que mantener).
+- **En la ruta A el agente se agrega al Worker que ya publica el sitio** (Workers Builds). El widget es un solo `widget.js` con Shadow DOM: el diseño del sitio no cambia y los estilos de uno no afectan al otro.
 - **En sitios estáticos, todo se mueve a `public/`** y solo esa carpeta se publica. Publicar la raíz provoca recargas sin fin en `wrangler dev` y expone cualquier archivo nuevo (notas, `CLAUDE.md`). *Descartado:* publicar la raíz con `.assetsignore`.
 - **Por defecto no se guardan conversaciones.** El historial vive en la memoria de la página y el único estado en el servidor es el contador de los topes diarios. Guardarlas es una opción por sitio (abajo).
 
@@ -40,7 +41,7 @@ Navegador (widget.js)  ──POST /api/chat──▶  Cloudflare Worker (src/ind
 | Capa | Qué hace | Por qué |
 |---|---|---|
 | Límite por IP | 10 llamadas por minuto (binding `ratelimits`), antes de leer el cuerpo; IPv6 por prefijo /64. Si el binding falla, 503 | El conteo del navegador no frena scripts |
-| Tipo y origen | Exige `application/json` exacto (415) y rechaza orígenes ajenos (403) salvo `ORIGENES_PERMITIDOS` | Que otro sitio no genere gasto con peticiones sin preflight |
+| Tipo y origen | Exige `application/json` exacto (415) y rechaza orígenes ajenos (403) salvo `ORIGENES_PERMITIDOS`, que además reciben CORS con su origen exacto | Que otro sitio no genere gasto con peticiones sin preflight |
 | Turnstile | Un token por mensaje (`x-verificacion`), validado con `TURNSTILE_SECRETO` y con el dominio para el que se emitió. Sin secreto, o con el de prueba fuera de local, 503 | El límite por IP no frena bots que rotan direcciones. *Descartado:* solo en el primer mensaje |
 | Topes diarios | Durable Object SQLite (`ContadorDiario`), día en hora del centro de México. `TOPE_MENSAJES_DIA` es el freno real del costo; `TOPE_CONVERSACIONES_DIA` es orientativo. Si Anthropic falla, el mensaje vuelve al cupo. Al tope, se da el contacto humano | Cupo exacto sin depender del navegador. *Descartado:* KV (no es atómico) o solo el límite de gasto de la consola (corta sin aviso) |
 | Interruptor | `AGENTE_ACTIVO` en "no" apaga el chat antes de cualquier validación | Apagar el gasto en una emergencia sin tirar el sitio |
@@ -75,6 +76,8 @@ La marca trampa se deriva de un secreto de cada despliegue, así que el código 
 
 ## La skill
 
+- **Elige la ruta antes de pedir cuentas o pagos** (`references/rutas.md`): nadie paga para descubrir después que su sitio no acepta el chat, y un sitio publicado en otro servicio no se mueve ni se sube por accidente. En la duda, ruta C.
+- **Nada se sube a GitHub antes de tener `.gitignore` y pasar el escáner de secretos**, también en el primer commit.
 - **Trabaja solo en la carpeta del sitio**, con una revisión de alcance obligatoria (carpeta, remoto, Worker, dominio, negocio) antes de cualquier cambio y antes de cada push. Nunca lista ni toca otros Workers, zonas o dominios de la cuenta.
 - **Descarga la base de GitHub a una carpeta temporal** y la borra al terminar. El código se copia y la copia es del sitio: no depende de la base para funcionar ni publicarse. Las mejoras llegan a cada sitio solo cuando se corre el modo actualizar. *Descartado:* un paquete o submódulo compartido (un error en la base tumbaría a todos los sitios a la vez).
 - **Copias propias**: un archivo de la base que un sitio necesite cambiar se anota en `agente/PROPIOS` y el modo actualizar deja de reemplazarlo; las mejoras se pasan a mano, primero las de seguridad.

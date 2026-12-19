@@ -6,14 +6,18 @@
 //   data-color="#00b4ff"         color principal (globo, botón, mensajes del visitante)
 //   data-color-texto="#041018"   texto sobre el color principal
 //   data-tema="oscuro"           "oscuro" o "claro"
-//   data-api="/api/chat"         ruta del Worker (mismo dominio)
+//   data-api="/api/chat"         ruta del Worker. Sin este atributo se usa el dominio del que se cargó
+//                                widget.js: así el chat también funciona pegado en un sitio de otro
+//                                dominio (WordPress, Wix, Shopify…) que esté en ORIGENES_PERMITIDOS
 //   data-lado="derecha"          esquina del globo: "derecha" o "izquierda"
 //   data-separacion="0"          píxeles extra hacia arriba, para no tapar otro botón flotante
 //                                (por ejemplo, 76 sobre un botón de WhatsApp de 60 px)
 //   data-icono="/agente-web/icono.svg"  imagen propia para el globo (ruta que empieza con "/" o https://);
-//                                sin este atributo se usa el ícono de burbuja
+//                                sin este atributo se usa el ícono de burbuja. Una ruta "/…" se busca
+//                                en el dominio de widget.js (igual data-avatar)
 //   data-privacidad="/aviso-de-privacidad"  enlace al aviso de privacidad del negocio (ruta que empieza
-//                                con "/" o https://); se muestra junto al aviso de que es una IA
+//                                con "/" o https://); se muestra junto al aviso de que es una IA. Una
+//                                ruta "/…" es del sitio donde se ve el chat
 //   data-conserva="30"            días que el sitio guarda las conversaciones (solo si las guarda:
 //                                GUARDAR_CONVERSACIONES="si"); el aviso del chat lo dice
 //   data-turnstile="0x4AAA..."   clave de sitio de Cloudflare Turnstile (obligatoria: el Worker
@@ -34,7 +38,7 @@
 //   data-estado="En línea · le respondo en segundos"  línea bajo el título, con punto verde
 //   data-sugerencias="💰 Precios|🕒 Horario"  píldoras tras el saludo (máximo 6); tocar una envía su
 //                                texto como mensaje del visitante. Desaparecen al primer mensaje
-//   data-whatsapp="5215550000000"  solo dígitos (10 a 15): píldora verde que abre wa.me en otra pestaña
+//   data-whatsapp="525550000000"  solo dígitos (10 a 15): píldora verde que abre wa.me en otra pestaña
 //   data-whatsapp-texto="💬 Hablar por WhatsApp"  texto de esa píldora
 //   data-invitacion="¿Dudas? Le ayudo."  globito junto al globo, una vez por sesión del navegador,
 //                                solo si el chat no se ha abierto
@@ -46,9 +50,20 @@
 
   const script = document.currentScript;
   const opcion = (nombre, porDefecto) => (script?.dataset[nombre] || "").trim() || porDefecto;
+  // Dominio del Worker: el de widget.js. Si la página es de otro dominio, el chat y las imágenes
+  // propias se piden allá.
+  const base = (() => {
+    try {
+      const origen = new URL(script.src).origin;
+      return origen === location.origin ? "" : origen;
+    } catch {
+      return "";
+    }
+  })();
   const color = (valor, porDefecto) => (CSS.supports("color", valor) ? valor : porDefecto);
   // Rutas propias ("/…", sin "//") o https://, sin espacios ni comillas.
   const ruta = (valor) => (/^(\/(?![/\\])|https:\/\/)[^\s"'<>`\\]+$/.test(valor) ? valor : "");
+  const imagen = (valor) => (ruta(valor).startsWith("/") ? base : "") + ruta(valor);
   // Lista separada por "|": sin vacíos, con tope de elementos y de largo.
   const partes = (valor, maximo, largo) =>
     valor.split("|").map((t) => t.trim().slice(0, largo)).filter(Boolean).slice(0, maximo);
@@ -58,14 +73,14 @@
     opcion("estilo", "") === "orbe" && CSS.supports("color", "color-mix(in srgb, red 50%, blue)");
   const whatsapp = opcion("whatsapp", "");
   const config = {
-    api: opcion("api", "/api/chat"),
+    api: opcion("api", `${base}/api/chat`),
     titulo: opcion("titulo", "Asistente"),
     saludos: partes(opcion("saludo", SALUDO), 5, 1000),
     color: color(opcion("color", "#00b4ff"), "#00b4ff"),
     colorTexto: color(opcion("colorTexto", "#041018"), "#041018"),
     tema: orbe ? "oscuro orbe" : opcion("tema", "oscuro") === "claro" ? "claro" : "oscuro",
     lado: opcion("lado", "derecha") === "izquierda" ? "left" : "right",
-    icono: ruta(opcion("icono", "")),
+    icono: imagen(opcion("icono", "")),
     privacidad: ruta(opcion("privacidad", "")),
     conserva: /^\d{1,3}$/.test(opcion("conserva", "")) ? Number(opcion("conserva", "")) : 0,
     separacion: Math.min(Math.max(parseInt(opcion("separacion", "0"), 10) || 0, 0), 400),
@@ -75,7 +90,7 @@
     colorFondo: color(opcion("colorFondo", ""), ""),
     acento: color(opcion("colorAcento", ""), ""),
     acentoTexto: color(opcion("colorAcentoTexto", "#0b1220"), "#0b1220"),
-    avatar: orbe ? ruta(opcion("avatar", "")) : "",
+    avatar: orbe ? imagen(opcion("avatar", "")) : "",
     estado: orbe ? opcion("estado", "").slice(0, 80) : "",
     sugerencias: orbe ? partes(opcion("sugerencias", ""), 6, 60) : [],
     whatsapp: orbe && /^\d{10,15}$/.test(whatsapp) ? whatsapp : "",
