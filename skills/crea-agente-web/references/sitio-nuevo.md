@@ -11,7 +11,7 @@ PROYECTO debe ser una carpeta propia y vacía, fuera de Escritorio sincronizado,
 Haz primero la entrevista (`entrevista.md`, bloques 1 a 7): los mismos datos sirven para la página y para el asistente. Agrega tres preguntas:
 
 1. ¿Qué quieres que haga quien visite la página (escribir por WhatsApp, visitar el local, pedir cotización)?
-2. ¿Tienes logo, fotos propias o colores?
+2. ¿Tienes logo, fotos propias o colores? El logo sirve también para los íconos del chat (`logo.md`): no lo pidas dos veces.
 3. ¿Hay un sitio cuyo estilo te guste? Sirve como referencia de tono; no se copia.
 
 ## 3. Construir

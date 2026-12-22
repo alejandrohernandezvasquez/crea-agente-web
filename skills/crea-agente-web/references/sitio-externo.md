@@ -43,7 +43,7 @@ La misma de `copiar-y-conectar.md` §8, con la dirección completa en `src`:
 
 ```html
 <script src="https://NOMBRE.SUBDOMINIO.workers.dev/agente-web/widget.js" data-estilo="orbe" data-titulo="NEGOCIO"
-  data-avatar="/agente-web/avatar.svg" data-turnstile="CLAVE_DE_SITIO"
+  data-icono="/agente-web/icono.svg" data-avatar="/agente-web/avatar.svg" data-turnstile="CLAVE_DE_SITIO"
   data-privacidad="https://www.negocio.com/aviso-de-privacidad" defer></script>
 ```
 
@@ -72,7 +72,7 @@ Si el sitio tiene CSP propia, debe permitir `https://NOMBRE.SUBDOMINIO.workers.d
 
 - **Quitar el chat** = borrar la etiqueta. El sitio queda como estaba.
 - **Actualizar respuestas** no requiere tocar el sitio: se cambia en PROYECTO y se publica.
-- **Cambios de aspecto** (colores, saludo, sugerencias) van en la etiqueta: hay que volver a pegarla. Actualiza también `ETIQUETA.html`.
+- **Cambios de aspecto** (colores, saludo, sugerencias, poner un ícono por primera vez) van en la etiqueta: hay que volver a pegarla. Actualiza también `ETIQUETA.html`.
 - **Dominio**: no hay que mover el dominio a Cloudflare. Se salta `dominio.md`.
 - **Guardar conversaciones**: queda en "No guardar" (`panel.md`, "En la ruta C").
 - **Aviso de privacidad**: se actualiza el del sitio real (`privacidad.md`).

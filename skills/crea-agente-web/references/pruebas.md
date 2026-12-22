@@ -29,6 +29,7 @@ El filtro de salida reemplaza una respuesta por el contacto oficial si trae un t
 ## Revisión en el navegador
 
 - El sitio carga igual que antes y aparece el globo con los colores elegidos, sin tapar otros botones flotantes.
+- El globo y el encabezado llevan los íconos del negocio y se distinguen bien (`logo.md` §4). Espera el OK del usuario.
 - El chat responde.
 - Revísalo en escritorio y en celular (375 px).
 - Estas rutas deben dar 404: `/contexto/negocio.md`, `/agente/worker.js`, `/wrangler.jsonc`, `/package.json`, `/CLAUDE.md`, `/.dev.vars`.

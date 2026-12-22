@@ -74,10 +74,12 @@ La marca trampa se deriva de un secreto de cada despliegue, así que el código 
 - **Opciones por atributos `data-*`** en la etiqueta `<script>`: cada sitio se personaliza sin editar su copia de `widget.js`, que se reemplaza al actualizar.
 - **Estilo orbe** (`data-estilo="orbe"`): globo-esfera, panel oscuro, cuatro colores (fondo y acento se derivan de `data-color` con `color-mix()` si faltan), avatar, estado, sugerencias, WhatsApp e invitación. Las sugerencias viajan por el mismo camino que lo escrito, con Turnstile. Sin el atributo, o en navegadores sin `color-mix()`, el widget queda en el estilo clásico. Animaciones apagadas con `prefers-reduced-motion`.
 - La skill usa el orbe como predeterminado en sitios nuevos, pero `widget.js` conserva el clásico cuando falta `data-estilo`, para no cambiar el aspecto de un sitio publicado al actualizar.
+- **Los íconos son dos archivos del sitio** (`icono.svg` en el globo, `avatar.svg` en el encabezado), no uno: el globo es una esfera de tono medio y el encabezado es muy oscuro, así que el mismo color no siempre se distingue en los dos. La skill los prepara con el logo del negocio (`references/logo.md`). Sin ellos, o si no cargan, queda la figura genérica.
 
 ## La skill
 
 - **Elige la ruta antes de pedir cuentas o pagos** (`references/rutas.md`): nadie paga para descubrir después que su sitio no acepta el chat, y un sitio publicado en otro servicio no se mueve ni se sube por accidente. En la duda, ruta C.
+- **Revisa el correo de los commits antes del primero** (`references/taller.md` §6). Git usa el de la configuración general de la computadora, que suele ser el personal, y queda escrito en el historial. La skill avisa y ofrece el privado de GitHub solo en ese proyecto; no cambia la configuración general ni reescribe commits.
 - **Nada se sube a GitHub antes de tener `.gitignore` y pasar el escáner de secretos**, también en el primer commit.
 - **Trabaja solo en la carpeta del sitio**, con una revisión de alcance obligatoria (carpeta, remoto, Worker, dominio, negocio) antes de cualquier cambio y antes de cada push. Nunca lista ni toca otros Workers, zonas o dominios de la cuenta.
 - **Descarga la base de GitHub a una carpeta temporal** y la borra al terminar. El código se copia y la copia es del sitio: no depende de la base para funcionar ni publicarse. Las mejoras llegan a cada sitio solo cuando se corre el modo actualizar. *Descartado:* un paquete o submódulo compartido (un error en la base tumbaría a todos los sitios a la vez).

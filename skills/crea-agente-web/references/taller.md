@@ -62,14 +62,20 @@ Necesita su cuenta de GitHub (`cuentas.md` §3). GitHub ya no acepta la contrase
 
 ## 6. Nombre y correo de los commits
 
-Git no deja guardar versiones sin un nombre y un correo, y ese correo queda a la vista en GitHub si el repo se hace público. Si `git config user.email` sale vacío en PROYECTO, usa el correo privado de GitHub **solo en este proyecto** (sin `--global`):
+Git no deja guardar versiones sin un nombre y un correo, y ese correo queda a la vista en GitHub si el repo se hace público. Revisa `git config user.email` en PROYECTO antes del primer commit:
+
+- **Termina en `@users.noreply.github.com`**: está bien, sigue.
+- **Está vacío**: usa el correo privado de GitHub con los comandos de abajo.
+- **Es otro correo**: puede ser el personal, guardado en la configuración general de la computadora. Dile al usuario cuál es y que quedará escrito en cada commit, y pregunta si prefiere el privado de GitHub en este proyecto. Recomiéndalo. Si es un correo de trabajo que quiere mostrar, déjalo.
+
+Los comandos valen **solo para este proyecto** (sin `--global`) y quedan guardados para los commits siguientes. No pongas el correo privado en un solo commit con `-c` o variables: el siguiente volvería a salir con el otro.
 
 ```bash
 git config user.name "$(gh api user --jq .login)"
 git config user.email "$(gh api user --jq '"\(.id)+\(.login)@users.noreply.github.com"')"
 ```
 
-Si ya hay un correo configurado, no lo cambies.
+El cambio no toca los commits que ya existen. Si `git log --all --format='%ae%n%ce' | sort -u` muestra el correo personal, avísale. En un repo privado solo lo ve quien tiene acceso; antes de hacerlo público hay que limpiar el historial, que es un trabajo aparte. No reescribas el historial aquí.
 
 ## Al instalar Wrangler
 

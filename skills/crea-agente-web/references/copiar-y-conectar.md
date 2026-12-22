@@ -98,7 +98,7 @@ Antes de `</body>` de cada página HTML (estático) o del layout principal (con 
 - `data-turnstile` es obligatorio en producción: el Worker rechaza mensajes sin verificación. Mientras no exista el widget de Turnstile del cliente, deja `data-turnstile="PENDIENTE"`; en `localhost` el widget usa solo la clave de prueba de Cloudflare. La clave real (pública, se puede versionar) se pone en el paso de publicar (`cuentas.md` §4).
 
 - Agrega `data-separacion="N"` o `data-lado="izquierda"` si hay botones flotantes (ver `detectar.md`).
-- Agrega `data-icono="/agente-web/icono.svg"` solo si el cliente quiere una imagen propia en el globo (mascota o logo cuadrado, SVG o PNG con fondo transparente): el archivo es del cliente, va en `public/agente-web/` de PROYECTO y no se toma de la base. Sin ese atributo se usa la burbuja. Nunca uses imágenes de bancos de imágenes con licencia: dibuja una propia o pide el logo al usuario.
+- Agrega `data-icono="/agente-web/icono.svg"` con el símbolo del negocio para el globo. Se prepara con `logo.md`, va en `public/agente-web/` de PROYECTO y no se toma de la base. Sin ese atributo sale un globo de diálogo genérico. En el estilo clásico el globo con imagen es blanco: ahí el ícono va en un color oscuro.
 - Agrega `data-saludo` solo si el usuario pide un saludo propio. Admite varios mensajes separados por `|`: cada uno sale en su propia burbuja.
 - `data-fuente="Manrope"` (opcional) usa una familia tipográfica que la página ya carga. Solo letras, números, espacios y guiones.
 - Las opciones completas están documentadas al inicio de `widget.js`.
@@ -110,7 +110,7 @@ Globo-esfera luminoso con anillos que giran, panel oscuro en degradado, avatar, 
 ```html
 <script src="/agente-web/widget.js" data-estilo="orbe" data-titulo="NOMBRE DEL NEGOCIO"
   data-color="#OSCURO" data-color-fondo="#MUY_OSCURO" data-color-acento="#ACENTO_CLARO" data-color-acento-texto="#TEXTO_SOBRE_ACENTO"
-  data-avatar="/agente-web/avatar.svg" data-estado="En línea · le respondo en segundos"
+  data-icono="/agente-web/icono.svg" data-avatar="/agente-web/avatar.svg" data-estado="En línea · le respondo en segundos"
   data-saludo="¡Hola! 👋 Soy el asistente de NEGOCIO.|¿Qué le gustaría saber? Elija una opción o escriba su pregunta."
   data-sugerencias="💰 Precios|🕒 Horario|📍 Ubicación" data-whatsapp="52XXXXXXXXXX"
   data-invitacion="¿Dudas sobre precios? Le ayudo en segundos. 👋" data-fuente="FUENTE_DEL_SITIO"
@@ -123,6 +123,7 @@ Globo-esfera luminoso con anillos que giran, panel oscuro en degradado, avatar, 
 | `data-color-fondo` | Color oscuro base del panel; el degradado sale de él | Se deriva de `data-color` |
 | `data-color-acento` | Color claro del botón de enviar, las píldoras, los anillos, los puntos de "escribiendo" y el aviso | Se deriva de `data-color` |
 | `data-color-acento-texto` | Texto sobre el acento (botón de enviar) | `#0b1220` |
+| `data-icono` | Símbolo del negocio dentro del globo (ruta `/…` o `https://`) | Globo de diálogo genérico |
 | `data-avatar` | Imagen del círculo del encabezado (ruta `/…` o `https://`); se ajusta sin recortarse ni deformarse | Esfera igual a la del globo |
 | `data-estado` | Línea bajo el título con punto verde (hasta 80 caracteres) | Sin línea |
 | `data-sugerencias` | Píldoras tras el saludo, separadas por `\|` (hasta 6, de 60 caracteres). Al tocarla se envía su texto como mensaje del visitante, con Turnstile. Desaparecen tras el primer mensaje y vuelven con "Nueva conversación" | Sin píldoras |
@@ -132,6 +133,6 @@ Globo-esfera luminoso con anillos que giran, panel oscuro en degradado, avatar, 
 | `data-invitacion-segundos` | Espera antes del globito (0 a 120) | 7 |
 
 - Los colores salen de la paleta del sitio del cliente: `data-color` y `data-color-fondo` oscuros, y `data-color-acento` claro. Revisa que los textos se lean bien sobre el panel.
-- El avatar es un archivo del cliente en `public/agente-web/` de PROYECTO (logo o símbolo, SVG o PNG con fondo transparente, pensado para fondo oscuro). Mismas reglas que `data-icono`.
+- `icono.svg` y `avatar.svg` son archivos del cliente en `public/agente-web/` de PROYECTO, preparados y aprobados según `logo.md`. Si el usuario no quiso ninguno, quita los dos atributos.
 - El número de WhatsApp y las sugerencias deben coincidir con `contexto/negocio.md`: una sugerencia que el agente no sabe contestar se ve mal.
 - En navegadores sin `color-mix()` (anteriores a 2023) el widget usa el estilo de siempre.

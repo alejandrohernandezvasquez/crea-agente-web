@@ -224,12 +224,12 @@ La llave de Anthropic vive solo en tu computadora (`.dev.vars`, que nunca se sub
 
 ## Personaliza el globo (estilo orbe)
 
-El estilo predeterminado es **orbe**: una esfera luminosa con anillos, panel oscuro con tus colores, sugerencias y botón de WhatsApp. La skill saca los colores de tu sitio y revisa que se lean bien. Puedes cambiar cualquiera en la etiqueta `<script>` del widget:
+El estilo predeterminado es **orbe**: una esfera luminosa con anillos, panel oscuro con tus colores, sugerencias y botón de WhatsApp. La skill saca los colores de tu sitio, revisa que se lean bien y prepara los íconos del chat con tu logo (si no tienes, dibuja un símbolo sencillo de tu giro). Puedes cambiar cualquiera en la etiqueta `<script>` del widget:
 
 ```html
 <script src="/agente-web/widget.js" data-estilo="orbe" data-titulo="Estudio Faro"
   data-color="#1F64A0" data-color-fondo="#0B2645" data-color-acento="#4FC3CF" data-color-acento-texto="#08243A"
-  data-avatar="/agente-web/avatar.svg" data-estado="En línea · le respondo en segundos"
+  data-icono="/agente-web/icono.svg" data-avatar="/agente-web/avatar.svg" data-estado="En línea · le respondo en segundos"
   data-saludo="¡Hola! 👋 Soy el asistente del estudio.|¿Qué le gustaría saber?"
   data-sugerencias="💰 Precios|🕒 Horario|📍 Ubicación" data-whatsapp="525550000000"
   data-invitacion="¿Dudas sobre precios? Le ayudo en segundos. 👋"
@@ -244,7 +244,7 @@ El estilo predeterminado es **orbe**: una esfera luminosa con anillos, panel osc
 | `data-color-acento` | Botón de enviar, sugerencias y anillos (claro o vivo) |
 | `data-color-acento-texto` | Texto sobre el acento |
 | `data-avatar` | Imagen del círculo del encabezado (tu logo) |
-| `data-icono` | Imagen propia dentro del globo |
+| `data-icono` | Símbolo de tu negocio dentro del globo |
 | `data-estado` | Línea bajo el título, con punto verde |
 | `data-saludo` | Primeros mensajes; separa burbujas con `\|` |
 | `data-sugerencias` | Botones de preguntas rápidas (hasta 6), separados con `\|` |
