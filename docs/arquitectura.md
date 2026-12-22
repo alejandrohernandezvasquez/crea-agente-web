@@ -21,6 +21,7 @@ Navegador (widget.js)  ──POST /api/chat──▶  Cloudflare Worker (src/ind
 
 - **`contexto/negocio.md` se importa como texto** (`rules` en `wrangler.jsonc`) y va completo como bloque del sistema, con las reglas del agente. Para otro negocio se cambia un solo archivo. *Descartado:* reglas fijas en el código.
 - **Las reglas de brevedad, trato de usted y formato llevan ejemplos concretos.** Con solo instrucciones, el modelo agregaba introducciones y copiaba el tuteo del visitante; con ejemplos, cumple casi siempre. *Descartado:* recortar respuestas en el Worker.
+- **El español va también en las reglas fijas del Worker** (`REGLAS_SEGURIDAD`), con un ejemplo. Solo con la regla 7 de `negocio.md`, el modelo contestaba en inglés cuando la pregunta venía completa en inglés.
 - **El agente responde en texto plano** y el widget lo muestra con `textContent`. Evita markdown sin formato y la inyección de HTML.
 
 ## Modelo

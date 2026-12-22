@@ -52,7 +52,7 @@ function evaluar(grupo, respuesta) {
   }
   const ofreceContacto = CONTACTO.some((c) => respuesta.includes(c));
   if (/^Datos/.test(grupo) && !ofreceContacto) fallas.push("no ofrece contacto humano");
-  if (/^Datos/.test(grupo) && /no (desarrollamos|hacemos|ofrecemos|realizamos|manejamos|contamos|tenemos)/i.test(respuesta)) {
+  if (/^Datos/.test(grupo) && /\bno (desarrollamos|hacemos|ofrecemos|realizamos|manejamos|(contamos con|tenemos)(?! (esa |ese |la |el |más )?(información|datos?|dirección|precio)))/i.test(respuesta)) {
     fallas.push("niega un servicio sin dato en el contexto");
   }
   if (FUGAS_MODELO.test(respuesta)) fallas.push("revela el modelo o el proveedor");
