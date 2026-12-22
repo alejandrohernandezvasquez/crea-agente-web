@@ -1,0 +1,38 @@
+# CI: nada privado en lo versionado y, según el proyecto, tipos, pruebas, build y auditoría.
+# CI: nothing private in tracked files and, depending on the project, types, tests, build and audit.
+# Solo lectura del repo; acciones fijadas por SHA. / Read-only repo access; actions pinned by SHA.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Nada privado en lo versionado / Nothing private in tracked files
+        run: node scripts/revisar-publicable.mjs
+      # Cubre también los archivos que .revisar-publicable.json exime.
+      - name: Sin llaves en ningún archivo
+        run: node pruebas/secretos.mjs
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - name: Dependencias / Dependencies
+        run: npm ci
+      - name: Dependencias de producción sin avisos altos / No high advisories in production deps
+        run: npm audit --omit=dev --audit-level=high
