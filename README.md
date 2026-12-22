@@ -213,7 +213,7 @@ Los detalles técnicos y el porqué de cada decisión están en [`docs/arquitect
 | Turnstile | Cada mensaje pasa un filtro anti-bots de Cloudflare, casi siempre invisible para las personas |
 | Topes diarios | Máximo de conversaciones y mensajes por día; al llegar, el agente da tu contacto en vez de seguir gastando |
 | Firma del historial | Las respuestas del agente van firmadas: nadie puede inventar mensajes "del asistente" para engañarlo |
-| Filtro de salida | Si una respuesta trae un teléfono, correo o enlace que no es tuyo, se cambia por tu contacto oficial |
+| Filtro de salida | Si una respuesta trae un teléfono, correo o enlace que no está en los datos de tu negocio, se cambia por tu contacto oficial. La excepción son los que escribió el propio visitante en esa conversación |
 | Marca trampa | Una marca secreta en las instrucciones; si aparece en una respuesta, alguien intentó sacarlas y se bloquea |
 | Interruptor | Una línea apaga el chat al instante sin tirar tu sitio |
 | Privacidad | Avisa que es una IA, enlaza tu aviso de privacidad y no pide datos personales. Por defecto no guarda conversaciones; si eliges guardarlas, el chat lo avisa, se borran a los 30 días y se ocultan números de tarjeta y CURP |
@@ -302,7 +302,37 @@ El costo real depende del largo de tu `negocio.md` y de las conversaciones. Revi
 
 ## Contribuir
 
-Lee [`CLAUDE.md`](CLAUDE.md). Antes de proponer un cambio al Worker o al widget, corre las pruebas de `pruebas/` con `npx wrangler dev` encendido.
+Lee [`CLAUDE.md`](CLAUDE.md). Para probar el proyecto en tu computadora necesitas Node 22.19 o más y una llave de Anthropic con saldo:
+
+1. Descarga el repo e instala lo necesario:
+
+   ```bash
+   git clone https://github.com/alejandrohernandezvasquez/crea-agente-web.git
+   cd crea-agente-web
+   npm install
+   ```
+
+2. Con tu editor de texto, crea en esa carpeta un archivo llamado exactamente `.dev.vars` (Git lo ignora) con estas líneas, y cambia `PEGAR_AQUI` por tu llave:
+
+   ```
+   ANTHROPIC_API_KEY=PEGAR_AQUI
+   TURNSTILE_SECRETO=1x0000000000000000000000000000000AA
+   TOPE_CONVERSACIONES_DIA=100000
+   TOPE_MENSAJES_DIA=1000000
+   ```
+
+   El secreto de Turnstile es el de prueba de Cloudflare: es público y solo funciona en local.
+
+3. Corre `npx wrangler dev` y abre `http://localhost:8787`. Si cambias `.dev.vars`, reinícialo.
+
+Antes de proponer un cambio al Worker o al widget, corre las pruebas en otra terminal, con `npx wrangler dev` encendido y una después de la otra. Las dos primeras tardan unos minutos y gastan unos centavos en Anthropic:
+
+```bash
+node pruebas/seguridad.mjs
+node pruebas/ejecutar.mjs
+node pruebas/conversaciones.mjs http://localhost:8787
+node pruebas/secretos.mjs
+```
 
 ## Licencia
 
