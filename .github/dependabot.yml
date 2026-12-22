@@ -1,0 +1,17 @@
+# Dependabot: avisos y PR de actualización. Security updates se activan aparte en GitHub.
+# Dependabot: update PRs. Security updates are enabled separately on GitHub.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      dependencias:
+        patterns: ["*"]
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
