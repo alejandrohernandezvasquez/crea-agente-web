@@ -4,3 +4,27 @@ node_modules/
 .wrangler/
 .DS_Store
 pruebas/resultados.md
+
+# --- proteger-repo: nada privado se versiona / nothing private is versioned ---
+.env
+.env.*
+!.env.example
+.dev.vars
+CLAUDE.local.md
+interno/
+datos-privados/
+.claude/settings.local.json
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+.pypirc
+.netrc
+*.log
+Thumbs.db
+
+# --- proteger-repo: Node ---
+dist/
+coverage/

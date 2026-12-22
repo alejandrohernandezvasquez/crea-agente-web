@@ -1,0 +1,1 @@
+{ "ignorar": ["README.md", "skills/crea-agente-web/references/copiar-y-conectar.md"], "correosPermitidos": ["^nombre@dominio\\.com$"] }
