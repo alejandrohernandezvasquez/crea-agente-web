@@ -1,0 +1,8 @@
+# Reglas por omisión de gitleaks; las excepciones van solo para datos falsos de pruebas.
+# Default gitleaks rules; exceptions only for fake test data.
+[extend]
+useDefault = true
+
+# [allowlist]
+# description = "Valores falsos de prueba / Fake test values"
+# paths = ['''^ruta/de/la/prueba\.test\.mjs$''']
